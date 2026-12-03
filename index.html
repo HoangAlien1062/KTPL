@@ -1,2230 +1,2281 @@
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Sơ đồ mạch điện 3D Breadboard - Đèn ngủ Lăng Bác</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Import Map for Three.js r160 + Official OrbitControls -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
-
+  <title>Ôn Tập & Thi Thử Lịch Sử 12 - HKI (50 Câu)</title>
   <style>
+    /* =====================================================================
+       1. HỆ THỐNG MÀU SẮC & THIẾT LẬP GIAO DIỆN HIỆN ĐẠI (CHẠY OFFLINE 100%)
+       ===================================================================== */
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+      --text-dark: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --success-border: #86efac;
+
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --danger-border: #fca5a5;
+
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --warning-border: #fcd34d;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-    html, body {
-      height: 100%;
-      width: 100%;
       margin: 0;
       padding: 0;
-      overflow: hidden;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #060a13;
-      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    #appShell {
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.55;
+      padding-bottom: 84px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =====================================================================
+       2. HEADER & CHUYỂN CHẾ ĐỘ
+       ===================================================================== */
+    .top-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      height: 100vh;
-      height: 100dvh;
-      width: 100vw;
-      overflow: hidden;
+      gap: 10px;
     }
 
-    .thin-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .thin-scroll::-webkit-scrollbar-track {
-      background: #090e1a;
-    }
-    .thin-scroll::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 9999px;
-    }
-    .thin-scroll::-webkit-scrollbar-thumb:hover {
-      background: #475569;
-    }
-
-    /* Ultra-compact 10px 3D floating badge */
-    .label-3d {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      white-space: nowrap;
-      font-size: 10px;
-      font-weight: 600;
-      line-height: 1.1;
-      padding: 2px 5px;
-      border-radius: 4px;
-      background: rgba(11, 17, 32, 0.78);
-      backdrop-filter: blur(3px);
-      border: 1px solid rgba(148, 163, 184, 0.45);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-      letter-spacing: 0.01em;
-    }
-
-    #mainSplit {
-      flex: 1 1 auto;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    @media (min-width: 960px) {
-      #mainSplit {
+    @media (min-width: 640px) {
+      .header-inner {
         flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
       }
     }
 
-    #viewportSection {
-      flex: 1 1 58%;
-      min-width: 0;
-      min-height: 0;
+    .brand-box {
       display: flex;
-      flex-direction: column;
-      position: relative;
-      background: radial-gradient(circle at 50% 42%, #131f38 0%, #060911 100%);
-    }
-    @media (min-width: 960px) {
-      #viewportSection {
-        flex: 1 1 auto;
-      }
+      align-items: center;
+      gap: 10px;
     }
 
-    #sidebarSection {
-      flex: 1 1 42%;
-      min-height: 0;
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
       display: flex;
-      flex-direction: column;
-      background: #0b1120;
-      border-top: 1px solid #1e293b;
-    }
-    @media (min-width: 960px) {
-      #sidebarSection {
-        flex: 0 0 380px;
-        width: 380px;
-        border-top: none;
-        border-left: 1px solid #1e293b;
-      }
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
     }
 
-    input[type="range"] {
-      accent-color: #f59e0b;
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border-light);
+      gap: 4px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
       cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .mode-tab.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* =====================================================================
+       3. CONTAINER CHÍNH & THẺ THỐNG KÊ TIẾN ĐỘ
+       ===================================================================== */
+    .main-container {
+      max-width: 960px;
+      margin: 14px auto 0;
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .stat-pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .stat-num.green { color: var(--success); }
+    .stat-num.red { color: var(--danger); }
+    .stat-num.amber { color: var(--warning); }
+
+    .stat-lbl {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+       4. THANH CÔNG CỤ LỌC CHỦ ĐỀ & CHẾ ĐỘ HỌC
+       ===================================================================== */
+    .filter-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-medium);
+      background: #ffffff;
+      color: var(--text-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .chip-btn.warn-chip.active {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .chip-btn.star-chip.active {
+      background: var(--warning);
+      border-color: var(--warning);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-light);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border-medium);
+      background: var(--bg-subtle);
+      color: var(--text-body);
+      cursor: pointer;
+    }
+
+    .btn-sm:hover {
+      background: #e2e8f0;
+    }
+
+    /* =====================================================================
+       5. THẺ CÂU HỎI TRẮC NGHIỆM (CHUẨN CẢM ỨNG MOBILE)
+       ===================================================================== */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s;
+    }
+
+    .q-card.answered-correct {
+      border-color: var(--success-border);
+    }
+
+    .q-card.answered-wrong {
+      border-color: var(--danger-border);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 7px;
+    }
+
+    .q-topic-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+    }
+
+    .star-btn {
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #94a3b8;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .star-btn.starred {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .q-text {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.14s ease;
+      line-height: 1.45;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-medium);
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Trạng thái lựa chọn trong Chế độ Thi Thử */
+    .opt-btn.exam-selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+    .opt-btn.exam-selected .opt-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Trạng thái Đúng / Sai */
+    .opt-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 700;
+    }
+    .opt-btn.correct .opt-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #7f1d1d;
+      font-weight: 600;
+    }
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    /* Khung giải thích ngắn gọn */
+    .explain-box {
+      margin-top: 11px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .explain-box.wrong-note {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    /* =====================================================================
+       6. GIAO DIỆN CHẾ ĐỘ THI THỬ (MOCK EXAM)
+       ===================================================================== */
+    .exam-setup-card {
+      text-align: center;
+      padding: 24px 16px;
+    }
+
+    .exam-setup-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .exam-setup-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto 18px;
+    }
+
+    .exam-presets {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      max-width: 640px;
+      margin: 0 auto 16px;
+    }
+
+    @media (min-width: 640px) {
+      .exam-presets {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .preset-card {
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-card:hover {
+      border-color: #93c5fd;
+    }
+
+    .preset-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .preset-num {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .preset-lbl {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-top: 2px;
+    }
+
+    .preset-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn-primary-lg {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 13px 28px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+      transition: transform 0.15s;
+    }
+
+    .btn-primary-lg:active {
+      transform: scale(0.97);
+    }
+
+    /* Thanh trạng thái thi đang diễn ra */
+    .exam-bar {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 66px;
+      z-index: 30;
+      box-shadow: var(--shadow-md);
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+      color: #38bdf8;
+    }
+
+    .timer-box.urgent {
+      color: #f87171;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .exam-progress-text {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .btn-submit-exam {
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-submit-exam:hover {
+      background: #15803d;
+    }
+
+    /* Bảng lưới số câu hỏi (Question Navigator) */
+    .q-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .q-nav-item {
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border-medium);
+      background: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-body);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-nav-item.done {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .q-nav-item.res-ok {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .q-nav-item.res-err {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    /* Bảng kết quả sau khi nộp bài */
+    .result-banner {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 2px solid #93c5fd;
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .score-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid var(--primary);
+      margin: 0 auto 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .score-big {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .score-sub {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* =====================================================================
+       7. MODAL XÁC NHẬN & TOAST THÔNG BÁO (KHÔNG DÙNG ALERT/CONFIRM)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .modal-body {
+      font-size: 0.88rem;
+      color: var(--text-body);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Nút cuộn lên đầu trang */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1.5px solid var(--border-medium);
+      color: var(--text-dark);
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 35;
     }
   </style>
 </head>
 <body>
-  <div id="appShell">
-    <!-- ==================== 1. TOP HEADER & SIMULATION CONTROLS ==================== -->
-    <header class="flex-shrink-0 bg-slate-950/95 border-b border-slate-800 px-3 py-2 z-20">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
-              XOAY 360° TỰ DO
-            </span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-              CHUẨN CHÂN ESP32-C3 (TRÁNH STRAPPING)
-            </span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">
-              5 DÂY LUỒN CỘT LÊN NÓC
-            </span>
-          </div>
-          <h1 class="text-xs sm:text-sm font-extrabold text-white truncate">
-            Mô Hình 3D: Đèn Ngủ Lăng Bác 2 Tầng (Chạm Xuyên Gỗ &amp; Sạc Xả 5V 2A)
-          </h1>
-        </div>
 
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button id="btnTouch"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500/25 border border-amber-400 text-amber-200 hover:bg-amber-500/35 active:scale-95 transition flex items-center gap-1">
-            <span>👆</span><span id="touchLabel">Chạm Nóc Lăng: Đèn Sáng</span>
-          </button>
-
-          <button id="btnSleep"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 border border-emerald-400 text-white hover:bg-emerald-500 active:scale-95 transition flex items-center gap-1">
-            <span>😴</span><span id="sleepLabel">Giữ Nóc 2s: Đang THỨC</span>
-          </button>
-
-          <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 px-2 py-1 rounded-lg text-xs">
-            <span class="text-slate-400 font-semibold">Sáng PWM:</span>
-            <input id="brightnessSlider" type="range" min="10" max="100" value="90" class="w-14 sm:w-16" />
-            <span id="brightnessText" class="font-mono font-bold text-amber-400 w-8 text-right">90%</span>
-          </div>
-
-          <button id="btnCharge"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700 active:scale-95 transition flex items-center gap-1">
-            <span>🔌</span><span id="chargeLabel">Sạc Type-C</span>
-          </button>
-
-          <button id="btnAudio"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 border border-sky-400/60 text-sky-200 hover:bg-sky-500/30 active:scale-95 transition flex items-center gap-1">
-            <span>🔊</span><span id="audioLabel">Loa BT: Phát</span>
-          </button>
-
-          <button id="btnLabels" title="Đổi chế độ nhãn tên linh kiện"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-500/25 border border-indigo-400/60 text-indigo-200 hover:bg-indigo-500/35 active:scale-95 transition flex items-center gap-1">
-            <span>🏷️</span><span id="labelsLabel">Nhãn: Nhỏ</span>
-          </button>
+  <!-- ==================== HEADER CHÍNH ==================== -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <div class="brand-icon">SỬ 12</div>
+        <div>
+          <h1 class="brand-title">Ôn Tập HKI Lịch Sử 12 (Câu 1 – 50)</h1>
+          <p class="brand-sub">Bám sát đề cương SỬ_NỘI DUNG ÔN TẬP HKI_12.docx</p>
         </div>
       </div>
-    </header>
 
-    <!-- ==================== 2. MAIN SPLIT VIEW (LEFT 3D + RIGHT CHECKLIST) ==================== -->
-    <div id="mainSplit">
-      <!-- LEFT: 3D INTERACTIVE VIEWPORT -->
-      <section id="viewportSection">
-        <!-- Camera Preset Bar -->
-        <div class="flex-shrink-0 bg-slate-950/90 border-b border-slate-800/90 px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-1.5 z-10">
-          <div class="flex flex-wrap items-center gap-1">
-            <span class="text-[11px] font-bold text-slate-400 mr-1">GÓC NHÌN:</span>
-            <button class="cam-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-amber-500 text-slate-950"
-              data-cam="overview">Toàn cảnh</button>
-            <button class="cam-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-slate-800 text-amber-200 border border-amber-500/30 hover:bg-slate-700"
-              data-cam="roofTop">Trên Nóc Lăng</button>
-            <button class="cam-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-slate-800 text-amber-200 border border-amber-500/30 hover:bg-slate-700"
-              data-cam="underRoof">Dưới Mái Nóc</button>
-            <button class="cam-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700"
-              data-cam="breadboard">Breadboard</button>
-            <button class="cam-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700"
-              data-cam="power">Nguồn 5V</button>
-            <button class="cam-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700"
-              data-cam="esp_tft">ESP32 &amp; TFT</button>
+      <div class="mode-tabs" role="tablist">
+        <button id="tabPractice" class="mode-tab active" type="button" onclick="switchMode('practice')">
+          <span>📖</span> Ôn tập từng câu
+        </button>
+        <button id="tabExam" class="mode-tab" type="button" onclick="switchMode('exam')">
+          <span>⏱️</span> Thi thử kiểm tra
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- =================================================================
+         CHẾ ĐỘ 1: ÔN TẬP TỪNG CÂU (PRACTICE MODE)
+         ================================================================= -->
+    <div id="practiceView" class="flex-col" style="display: flex; flex-direction: column; gap: 14px;">
+
+      <!-- Bảng thống kê tiến độ học tập -->
+      <section class="card">
+        <div class="stats-strip">
+          <div class="stat-pill">
+            <div class="stat-num" id="statDone">0/50</div>
+            <div class="stat-lbl">Đã làm</div>
           </div>
-
-          <div class="hidden xl:flex items-center gap-2.5 text-[11px] text-slate-400">
-            <span class="flex items-center gap-1"><i class="inline-block w-2.5 h-1.5 rounded-sm bg-red-500"></i>+5V</span>
-            <span class="flex items-center gap-1"><i class="inline-block w-2.5 h-1.5 rounded-sm bg-orange-500"></i>+3.3V</span>
-            <span class="flex items-center gap-1"><i class="inline-block w-2.5 h-1.5 rounded-sm bg-sky-500"></i>GND</span>
+          <div class="stat-pill">
+            <div class="stat-num green" id="statCorrect">0</div>
+            <div class="stat-lbl">Làm đúng</div>
           </div>
-        </div>
-
-        <!-- 3D Canvas Container -->
-        <div id="canvasContainer" class="relative flex-1 w-full min-h-0 overflow-hidden cursor-grab active:cursor-grabbing select-none">
-          <canvas id="threeCanvas" class="block w-full h-full"></canvas>
-
-          <!-- SVG Leader Lines + Compact 10px 3D Labels Overlay -->
-          <svg id="leaderSvg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
-          <div id="labelsOverlay" class="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-hidden"></div>
-
-          <!-- Top-Left Live Status & Hover Inspector HUD -->
-          <div id="hudBox" class="absolute top-2.5 left-2.5 right-14 sm:right-auto sm:max-w-lg z-20 pointer-events-none bg-slate-950/85 border border-slate-700/80 rounded-lg px-2.5 py-1.5 flex items-center gap-2 shadow-lg backdrop-blur-sm">
-            <span id="hudIndicator" class="w-2.5 h-2.5 rounded-full flex-shrink-0 bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-            <span id="hudStatusText" class="font-mono text-[11px] font-semibold text-slate-200 truncate">
-              THỨC: Bo sạc xuất 5.0V • LED 90%
-            </span>
+          <div class="stat-pill">
+            <div class="stat-num red" id="statWrong">0</div>
+            <div class="stat-lbl">Làm sai</div>
           </div>
-
-          <!-- Bottom-Right Navigation Pad (D-Pad Pan + Zoom + Reset) -->
-          <div class="absolute bottom-2.5 right-2.5 z-20 flex items-end gap-1.5">
-            <div class="bg-slate-900/85 backdrop-blur-sm border border-slate-700/80 rounded-xl p-1 shadow-xl grid grid-cols-3 gap-0.5">
-              <div></div>
-              <button data-pan="up" title="Di chuyển lên (W / ↑)"
-                class="nav-pan-btn w-6 h-6 rounded bg-slate-800/90 hover:bg-slate-700 active:bg-amber-500 active:text-slate-950 text-slate-200 text-xs font-bold flex items-center justify-center">
-                ↑
-              </button>
-              <div></div>
-              <button data-pan="left" title="Di chuyển trái (A / ←)"
-                class="nav-pan-btn w-6 h-6 rounded bg-slate-800/90 hover:bg-slate-700 active:bg-amber-500 active:text-slate-950 text-slate-200 text-xs font-bold flex items-center justify-center">
-                ←
-              </button>
-              <button id="btnResetView" title="Về Toàn cảnh (Phím R)"
-                class="w-6 h-6 rounded bg-amber-500/20 border border-amber-500/50 hover:bg-amber-500 hover:text-slate-950 text-amber-300 text-xs font-bold flex items-center justify-center">
-                ⌂
-              </button>
-              <button data-pan="right" title="Di chuyển phải (D / →)"
-                class="nav-pan-btn w-6 h-6 rounded bg-slate-800/90 hover:bg-slate-700 active:bg-amber-500 active:text-slate-950 text-slate-200 text-xs font-bold flex items-center justify-center">
-                →
-              </button>
-              <div></div>
-              <button data-pan="down" title="Di chuyển xuống (S / ↓)"
-                class="nav-pan-btn w-6 h-6 rounded bg-slate-800/90 hover:bg-slate-700 active:bg-amber-500 active:text-slate-950 text-slate-200 text-xs font-bold flex items-center justify-center">
-                ↓
-              </button>
-              <div></div>
-            </div>
-
-            <div class="bg-slate-900/85 backdrop-blur-sm border border-slate-700/80 rounded-xl p-1 shadow-xl flex flex-col gap-1">
-              <button id="btnZoomIn" title="Phóng to (+)"
-                class="w-7 h-7 rounded-lg bg-slate-800/90 hover:bg-slate-700 hover:text-amber-300 active:scale-95 text-white text-base font-bold flex items-center justify-center">
-                +
-              </button>
-              <button id="btnZoomOut" title="Thu nhỏ (-)"
-                class="w-7 h-7 rounded-lg bg-slate-800/90 hover:bg-slate-700 hover:text-amber-300 active:scale-95 text-white text-base font-bold flex items-center justify-center">
-                −
-              </button>
-            </div>
-          </div>
-
-          <!-- Selected Wire Inspector Card -->
-          <div id="wireInspector"
-            class="hidden absolute bottom-2.5 left-2.5 right-36 sm:right-auto sm:max-w-sm z-20 bg-slate-950/95 border border-amber-500/60 rounded-xl p-2.5 shadow-2xl backdrop-blur">
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <span id="inspGroupBadge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">B1</span>
-                <span id="inspTitle" class="text-xs font-bold text-white truncate">Tên sợi dây</span>
-              </div>
-              <button id="btnCloseInspector" class="text-slate-400 hover:text-white text-xs font-bold px-1.5 py-0.5 rounded bg-slate-800">
-                ✕
-              </button>
-            </div>
-            <div class="grid grid-cols-1 gap-1 text-[11px]">
-              <div class="bg-slate-900/90 border border-slate-800 rounded-md px-2 py-1 flex items-center gap-1.5">
-                <span class="font-mono text-[10px] font-bold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300">ĐẦU A</span>
-                <span id="inspFrom" class="text-slate-200 font-medium truncate">...</span>
-              </div>
-              <div class="bg-slate-900/90 border border-slate-800 rounded-md px-2 py-1 flex items-center gap-1.5">
-                <span class="font-mono text-[10px] font-bold px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-300">ĐẦU B</span>
-                <span id="inspTo" class="text-slate-200 font-medium truncate">...</span>
-              </div>
-            </div>
-            <p id="inspNote" class="text-[11px] text-slate-400 mt-1.5 leading-snug"></p>
+          <div class="stat-pill">
+            <div class="stat-num amber" id="statStar">0</div>
+            <div class="stat-lbl">Đánh dấu sao</div>
           </div>
         </div>
       </section>
 
-      <!-- RIGHT: 31-WIRE VERIFIED CHECKLIST PANEL -->
-      <aside id="sidebarSection">
-        <div class="flex-shrink-0 px-3 py-2 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-xs sm:text-sm font-extrabold text-white">Bảng tiến độ 31 mối nối chuẩn</h2>
-            <p class="text-[11px] text-slate-400">Bấm dòng để soi 3D • Tích ô để lưu tiến độ</p>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span id="progressBadge"
-              class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-              0 / 31
-            </span>
-            <button id="btnResetProgress" title="Đặt lại tiến độ"
-              class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">
-              Đặt lại
-            </button>
-          </div>
+      <!-- Bộ lọc chủ đề & công cụ ôn nhanh -->
+      <section class="card filter-section">
+        <div class="filter-row" id="topicFilters">
+          <button class="chip-btn active" data-topic="all" onclick="setTopicFilter('all')">Tất cả (50 câu)</button>
+          <button class="chip-btn" data-topic="1" onclick="setTopicFilter('1')">Chủ đề 1: LHQ & Trật tự I-an-ta (1–23)</button>
+          <button class="chip-btn" data-topic="2" onclick="setTopicFilter('2')">Chủ đề 2: ASEAN (24–35)</button>
+          <button class="chip-btn" data-topic="3" onclick="setTopicFilter('3')">Chủ đề 3: CM tháng Tám 1945 (36–50)</button>
         </div>
 
-        <div id="filterTabs" class="flex-shrink-0 px-2.5 py-1.5 bg-slate-950/80 border-b border-slate-800 flex flex-wrap gap-1">
-          <button class="tab-btn px-2 py-1 rounded-md text-[11px] font-bold bg-amber-500 text-slate-950"
-            data-filter="ALL">Tất cả (31)</button>
-          <button class="tab-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-slate-800 text-amber-300 border border-amber-500/40 hover:bg-slate-700"
-            data-filter="ROOF">🏛️ 5 Dây Nóc</button>
-          <button class="tab-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700"
-            data-filter="B1">B1: Nguồn</button>
-          <button class="tab-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700"
-            data-filter="B2">B2: ESP32</button>
-          <button class="tab-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700"
-            data-filter="B3">B3: TFT 1.8"</button>
-          <button class="tab-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700"
-            data-filter="B4">B4: Cảm biến</button>
-          <button class="tab-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700"
-            data-filter="B5">B5: LED &amp; Loa</button>
+        <div class="filter-row" id="statusFilters">
+          <button class="chip-btn active" data-status="all" onclick="setStatusFilter('all')">Mọi trạng thái</button>
+          <button class="chip-btn" data-status="unanswered" onclick="setStatusFilter('unanswered')">Chưa làm</button>
+          <button class="chip-btn warn-chip" data-status="wrong" onclick="setStatusFilter('wrong')">Câu làm sai</button>
+          <button class="chip-btn star-chip" data-status="starred" onclick="setStatusFilter('starred')">Câu gắn sao ⭐</button>
         </div>
 
-        <div id="checklistContainer" class="flex-1 min-h-0 overflow-y-auto thin-scroll p-2 space-y-1.5"></div>
-      </aside>
+        <div class="toolbar-actions">
+          <label class="toggle-label" title="Tô đỏ sẵn đáp án đúng giống file Word đề cương để đọc thuộc nhanh">
+            <input type="checkbox" id="chkShowKey" onchange="toggleShowKeyMode(this.checked)" />
+            <span>Hiện sẵn đáp án đúng (Học thuộc nhanh)</span>
+          </label>
+
+          <button type="button" class="btn-sm" onclick="openResetPracticeModal()">
+            ↺ Làm lại từ đầu
+          </button>
+        </div>
+      </section>
+
+      <!-- Danh sách câu hỏi ôn tập -->
+      <section id="practiceQuestionList" class="question-list"></section>
+
     </div>
 
-    <!-- ==================== 3. BOTTOM CONTROLS HINT BAR ==================== -->
-    <footer class="flex-shrink-0 bg-slate-950 border-t border-slate-800 px-3 py-1.5 text-center z-20">
-      <p class="text-[11px] sm:text-xs font-medium text-slate-300 truncate">
-        🖱️ <span class="text-white font-semibold">Chuột trái + kéo:</span> Xoay tự do 360° &nbsp;•&nbsp;
-        <span class="text-white font-semibold">Chuột phải + kéo:</span> Di chuyển khung &nbsp;•&nbsp;
-        <span class="text-white font-semibold">Lăn chuột:</span> Phóng to/nhỏ &nbsp;•&nbsp;
-        <span class="text-amber-300 font-semibold">Nhấp đúp:</span> Zoom tới linh kiện
-      </p>
-    </footer>
+    <!-- =================================================================
+         CHẾ ĐỘ 2: THI THỬ BÀI KIỂM TRA (MOCK EXAM MODE)
+         ================================================================= -->
+    <div id="examView" class="hidden" style="display: flex; flex-direction: column; gap: 14px;">
+
+      <!-- Màn hình thiết lập bài thi thử -->
+      <section id="examSetupCard" class="card exam-setup-card">
+        <div style="font-size: 2.2rem; margin-bottom: 6px;">📝</div>
+        <h2 class="exam-setup-title">Thi Thử Trắc Nghiệm Lịch Sử 12 (HKI)</h2>
+        <p class="exam-setup-desc">
+          Hệ thống bốc ngẫu nhiên câu hỏi từ bộ 50 câu đề cương, tính giờ làm bài thực tế và tự động chấm điểm theo thang 10,0 điểm.
+        </p>
+
+        <div class="exam-presets">
+          <div class="preset-card selected" data-count="40" data-mins="45" onclick="selectExamPreset(this)">
+            <div class="preset-num">40 Câu</div>
+            <div class="preset-lbl">Đề chuẩn HKI (45 phút)</div>
+            <div class="preset-sub">0,25 điểm / câu • Chuẩn cấu trúc</div>
+          </div>
+          <div class="preset-card" data-count="50" data-mins="50" onclick="selectExamPreset(this)">
+            <div class="preset-num">50 Câu</div>
+            <div class="preset-lbl">Tổng ôn toàn bộ (50 phút)</div>
+            <div class="preset-sub">0,20 điểm / câu • Quét sạch 50 câu</div>
+          </div>
+          <div class="preset-card" data-count="25" data-mins="25" onclick="selectExamPreset(this)">
+            <div class="preset-num">25 Câu</div>
+            <div class="preset-lbl">Luyện nhanh (25 phút)</div>
+            <div class="preset-sub">0,40 điểm / câu • Ôn tốc độ</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 18px;">
+          <label class="toggle-label" style="justify-content: center;">
+            <input type="checkbox" id="chkShuffleOptions" checked />
+            <span>Trộn thứ tự câu hỏi & đảo đáp án A, B, C, D</span>
+          </label>
+        </div>
+
+        <button type="button" class="btn-primary-lg" onclick="startMockExam()">
+          Bắt đầu làm bài thi ngay →
+        </button>
+      </section>
+
+      <!-- Khu vực làm bài thi đang diễn ra hoặc sau khi nộp -->
+      <div id="examActiveArea" class="hidden" style="display: flex; flex-direction: column; gap: 14px;">
+
+        <!-- Thanh đồng hồ & Nộp bài -->
+        <div id="examRunningBar" class="exam-bar">
+          <div class="timer-box" id="examTimerDisplay">
+            <span>⏱️</span>
+            <span id="timerClock">45:00</span>
+          </div>
+          <div class="exam-progress-text" id="examProgressText">Đã chọn: 0 / 40 câu</div>
+          <button type="button" class="btn-submit-exam" onclick="confirmSubmitExam()">
+            Nộp bài chấm điểm
+          </button>
+        </div>
+
+        <!-- Bảng kết quả sau khi nộp bài -->
+        <section id="examResultBanner" class="result-banner hidden">
+          <div class="score-circle">
+            <span class="score-big" id="resScore">8,5</span>
+            <span class="score-sub">THANG 10</span>
+          </div>
+          <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--text-dark);" id="resTitle">Hoàn thành bài kiểm tra!</h3>
+          <p style="font-size: 0.86rem; color: var(--text-body); margin: 4px 0 14px;" id="resSummary">
+            Đúng 34/40 câu • Thời gian làm bài: 18 phút 20 giây
+          </p>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;">
+            <button type="button" class="btn-sm" style="background: var(--primary); color: #fff; border-color: var(--primary);" onclick="resetToExamSetup()">
+              🔄 Làm đề thi khác
+            </button>
+            <button type="button" id="btnFilterExamWrong" class="btn-sm" onclick="toggleExamWrongOnly()">
+              🔍 Chỉ xem các câu làm sai
+            </button>
+          </div>
+        </section>
+
+        <!-- Bảng điều hướng nhanh các câu trong đề thi -->
+        <section class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: 700; color: var(--text-dark);">
+            <span>Bảng câu hỏi (Bấm số để chuyển nhanh):</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);" id="navLegendText">Xanh: Đã chọn</span>
+          </div>
+          <div id="examNavGrid" class="q-nav-grid"></div>
+        </section>
+
+        <!-- Danh sách câu hỏi bài thi -->
+        <section id="examQuestionList" class="question-list"></section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Nút cuộn lên đầu trang -->
+  <button type="button" class="scroll-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Lên đầu trang">
+    ↑
+  </button>
+
+  <!-- Modal xác nhận tùy chỉnh (Thay thế alert/confirm) -->
+  <div id="customModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 class="modal-title" id="modalTitle">Xác nhận</h3>
+      <p class="modal-body" id="modalBody">Nội dung xác nhận</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-sm" onclick="closeModal()">Hủy bỏ</button>
+        <button type="button" id="modalConfirmBtn" class="btn-sm" style="background: var(--primary); color: #fff; border-color: var(--primary);">Đồng ý</button>
+      </div>
+    </div>
   </div>
 
-  <script type="module">
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  <!-- Toast thông báo -->
+  <div id="toast" class="toast"></div>
 
-    // =========================================================================
-    // 1. STATE & LOCALSTORAGE PERSISTENCE
-    // =========================================================================
-    const STORAGE_KEY = 'lang_bac_31_wires_v3';
-    let checkedSet = new Set();
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      if (Array.isArray(saved)) checkedSet = new Set(saved);
-    } catch (e) {
-      checkedSet = new Set();
-    }
+  <script>
+    /* =====================================================================
+       1. CƠ SỞ DỮ LIỆU CHÍNH XÁC 50 CÂU ĐẦU TIÊN TỪ ĐỀ CƯƠNG SỬ 12 HKI
+       (Đáp án đúng khớp 100% với các dòng tô đỏ trong file Word)
+       ===================================================================== */
+    const QUESTIONS_DB = [
+      {
+        id: 1,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Những quốc gia nào sau đây đóng vai trò quyết định, đồng thời là sáng lập viên của tổ chức Liên hợp quốc?",
+        options: [
+          "Liên Xô, Mỹ và Đức.",
+          "Liên Xô, Mỹ và Anh.",
+          "Mỹ, Anh và Đức.",
+          "Liên Xô, Anh và Ba Lan."
+        ],
+        ans: 1,
+        explain: "Tại Hội nghị I-an-ta (2/1945), ba cường quốc Liên Xô, Mỹ và Anh đã thống nhất thành lập tổ chức Liên hợp quốc và giữ vai trò trụ cột sáng lập."
+      },
+      {
+        id: 2,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Nhận xét nào sau đây phản ánh không đúng về sự thành lập tổ chức Liên hợp quốc?",
+        options: [
+          "Phù hợp với khát vọng hòa bình chung của nhân dân thế giới.",
+          "Quá trình hình thành trải qua nhiều hội nghị quốc tế khác nhau.",
+          "Các cường quốc Đồng minh giữ vai trò chủ đạo trong việc thành lập.",
+          "Quá trình thành lập lâu dài và chịu ảnh hưởng của chiến tranh lạnh."
+        ],
+        ans: 3,
+        explain: "Liên hợp quốc được thành lập năm 1945 (khi Chiến tranh thế giới thứ hai sắp kết thúc), trước khi Chiến tranh lạnh chính thức bùng nổ (1947)."
+      },
+      {
+        id: 3,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Tổ chức Liên hợp quốc được thành lập năm 1945 nhằm đáp ứng nhu cầu nào sau đây của toàn thể nhân loại?",
+        options: [
+          "Bảo vệ hòa bình, an ninh toàn thế giới.",
+          "Chống biến đổi khí hậu trên toàn cầu.",
+          "Nâng cao đời sống tinh thần con người.",
+          "Thúc đẩy khoa học công nghệ phát triển."
+        ],
+        ans: 0,
+        explain: "Mục tiêu hàng đầu và cơ bản nhất của Liên hợp quốc được nêu trong Hiến chương là duy trì hòa bình và an ninh thế giới."
+      },
+      {
+        id: 4,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Hiến chương Liên hợp quốc được thông qua tại hội nghị quốc tế nào sau đây?",
+        options: [
+          "Hội nghị Tê-hê-ran (1943).",
+          "Hội nghị I-an-ta (2-1945).",
+          "Hội nghị tại Xan Phran-xi-xcô.",
+          "Hội nghị Giơ-ne-vơ (1954)."
+        ],
+        ans: 2,
+        explain: "Từ ngày 25/4 đến 26/6/1945, đại biểu 50 nước họp tại Xan Phran-xi-xcô (Mỹ) đã thông qua Hiến chương Liên hợp quốc."
+      },
+      {
+        id: 5,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Hội nghị I-an-ta (2-1945) đã thông qua quyết định nào?",
+        options: [
+          "Phân chia nước Đức thành bốn khu vực chiếm đóng của Đồng minh.",
+          "Phân công quân đội Đồng minh giải giáp quân Nhật ở Đông Dương.",
+          "Thành lập tổ chức Hội Quốc Liên để duy trì hòa bình, an ninh thế giới.",
+          "Phân chia phạm vi ảnh hưởng ở châu Âu, châu Á giữa các nước Đồng minh."
+        ],
+        ans: 3,
+        explain: "Một trong ba quyết định trọng tâm của Hội nghị I-an-ta là thỏa thuận việc đóng quân và phân chia phạm vi ảnh hưởng ở châu Âu và châu Á."
+      },
+      {
+        id: 6,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Hội nghị I-an-ta (2/1945) diễn ra trong giai đoạn nào của Chiến tranh thế giới thứ hai?",
+        options: [
+          "Vừa mới kết thúc.",
+          "Bùng nổ và lan rộng.",
+          "Giai đoạn sắp kết thúc.",
+          "Đang diễn ra ác liệt."
+        ],
+        ans: 2,
+        explain: "Đầu năm 1945, Chiến tranh thế giới thứ hai bước vào giai đoạn kết thúc, đặt ra nhiều vấn đề cấp bách cho các nước Đồng minh."
+      },
+      {
+        id: 7,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Quyết định nào sau đây không phải là của Hội nghị I-an-ta (2/1945)?",
+        options: [
+          "Thành lập tổ chức quốc tế là Liên hợp quốc.",
+          "Thống nhất tiêu diệt tận gốc chủ nghĩa phát xít.",
+          "Hình thành trật tự thế giới mới sau chiến tranh.",
+          "Phân chia phạm vi ảnh hưởng của Liên Xô, Mỹ."
+        ],
+        ans: 2,
+        explain: "Trật tự thế giới hai cực I-an-ta là hệ quả hình thành sau hội nghị, không phải là một điều khoản quyết định trực tiếp được ghi trong hội nghị."
+      },
+      {
+        id: 8,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Mục tiêu chung được các cường quốc thỏa thuận trong hội nghị I-an-ta (2/1945) là",
+        options: [
+          "chấm dứt tình trạng nội chiến ở Trung Quốc, Áo và Phần Lan.",
+          "thủ tiêu chủ nghĩa thực dân và chủ nghĩa phân biệt chủng tộc.",
+          "xây dựng nước Đức trở thành quốc gia thống nhất và dân chủ.",
+          "tiêu diệt tận gốc phát xít Đức và chủ nghĩa quân phiệt Nhật Bản."
+        ],
+        ans: 3,
+        explain: "Mục tiêu chung hàng đầu của ba cường quốc tại I-an-ta là nhanh chóng đánh bại hoàn toàn các nước phát xít Đức và quân phiệt Nhật Bản."
+      },
+      {
+        id: 9,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Một trong những khu vực được hội nghị I-an-ta (1945) quy định thuộc phạm vi ảnh hưởng của Liên Xô là",
+        options: [
+          "Tây Âu.",
+          "Đông Đức.",
+          "Nhật Bản.",
+          "Triều Tiên."
+        ],
+        ans: 1,
+        explain: "Ở châu Âu, quân đội Liên Xô chiếm đóng miền Đông nước Đức, Đông Béc-lin và các nước Đông Âu."
+      },
+      {
+        id: 10,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Một trong những khu vực được hội nghị I-an-ta (1945) quy định thuộc phạm vi ảnh hưởng của Mỹ là",
+        options: [
+          "Tây Âu.",
+          "Đông Âu.",
+          "Mông Cổ.",
+          "Trung Đông."
+        ],
+        ans: 0,
+        explain: "Theo thỏa thuận I-an-ta, Tây Âu thuộc phạm vi ảnh hưởng của Mỹ, Anh và Pháp."
+      },
+      {
+        id: 11,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Quyết định nào sau đây của Hội nghị I-an-ta (2/1945) đưa đến sự phân chia hai cực trong quan hệ quốc tế sau Chiến tranh thế giới thứ hai?",
+        options: [
+          "Tiêu diệt tận gốc chủ nghĩa phát xít Đức và chủ nghĩa quân phiệt Nhật.",
+          "Liên Xô là quốc gia sẽ tham gia chống Nhật ở châu Á.",
+          "Thành lập tổ chức Liên hợp quốc nhằm duy trì hoà bình an ninh thế giới.",
+          "Thoả thuận việc phân chia phạm vi ảnh hưởng ở châu Âu và châu Á."
+        ],
+        ans: 3,
+        explain: "Chính sự phân chia phạm vi ảnh hưởng giữa Liên Xô và Mỹ ở châu Âu, châu Á đã tạo khuôn khổ cho cục diện hai cực, hai phe đối đầu sau chiến tranh."
+      },
+      {
+        id: 12,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Trật tự thế giới mới được hình thành sau thời kì chiến tranh thế lạnh là trật tự",
+        options: [
+          "đơn cực.",
+          "I-an-ta.",
+          "Vec-xai.",
+          "đa cực."
+        ],
+        ans: 3,
+        explain: "Sau khi Chiến tranh lạnh chấm dứt (1989–1991), trật tự hai cực I-an-ta sụp đổ, thế giới đang định hình một trật tự đa cực, nhiều trung tâm."
+      },
+      {
+        id: 13,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Quyết định nào sau đây của Hội nghị I-an-ta (2-1945) tạo nên những bất lợi cho cách mạng Việt Nam trong những năm 1945 - 1946?",
+        options: [
+          "Quân Anh cùng với quân Pháp làm nhiệm vụ giải giáp quân đội Nhật.",
+          "Quân Anh và quân Trung Hoa Dân quốc vào kiểm soát Đông Dương.",
+          "Liên Xô có phạm vi ảnh hưởng và kiểm soát ở các nước Đông Dương.",
+          "Đông Nam Á vẫn thuộc phạm vi ảnh hưởng của các nước phương Tây."
+        ],
+        ans: 3,
+        explain: "Hội nghị I-an-ta quy định các vùng còn lại của châu Á (trong đó có Đông Nam Á) vẫn thuộc phạm vi ảnh hưởng của các nước phương Tây, tạo điều kiện cho Pháp quay lại xâm lược."
+      },
+      {
+        id: 14,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Nhận xét nào sau đây là tác động của Hội nghị I-an-ta và Hội nghị Pốt-xđam (1945) đối với tình hình quốc tế?",
+        options: [
+          "Tạo nên một trật tự thế giới mới giữa các nước thắng trận và bại trận.",
+          "Giải quyết được mâu thuẫn về vấn đề thị trường cho các cường quốc.",
+          "Tạo nên khuôn khổ của trật tự thế giới - trật tự nhất siêu, nhiều cực.",
+          "Làm thay đổi sâu sắc quan hệ quốc tế, đặc biệt là quan hệ Xô - Mỹ."
+        ],
+        ans: 3,
+        explain: "Những quyết định tại I-an-ta và Pốt-xđam cùng thỏa thuận sau đó đã làm thay đổi sâu sắc quan hệ quốc tế, chuyển Xô – Mỹ từ đồng minh sang đối đầu."
+      },
+      {
+        id: 15,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Những quốc gia nào sau đây tham dự hội nghị I-an-ta (2/1945)?",
+        options: [
+          "Liên Xô, Mỹ, Pháp.",
+          "Liên Xô, Mỹ, Anh.",
+          "Trung Quốc, Mỹ, Anh.",
+          "Liên Xô, Pháp, Anh."
+        ],
+        ans: 1,
+        explain: "Thành phần tham dự Hội nghị I-an-ta gồm nguyên thủ ba cường quốc: Xta-lin (Liên Xô), Ru-dơ-ven (Mỹ) và Sớc-sin (Anh)."
+      },
+      {
+        id: 16,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Từ đầu những năm 70 của thế kỉ XX đến năm 1991, Liên Xô và Mỹ có hoạt động nào sau đây?",
+        options: [
+          "Tiến hành các cuộc gặp gỡ cấp cao.",
+          "Đẩy mạnh cuộc chạy đua vũ trang.",
+          "Tham dự hội nghị Ianta.",
+          "Tiến hành Chiến tranh lạnh."
+        ],
+        ans: 0,
+        explain: "Từ đầu thập niên 1970, xu thế hòa hoãn Đông – Tây xuất hiện, Liên Xô và Mỹ tiến hành nhiều cuộc gặp gỡ cấp cao và kí các hiệp ước hạn chế vũ khí."
+      },
+      {
+        id: 17,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Xu thế hoà hoãn Đông-Tây xuất hiện có tác động như thế nào đến trật tự hai cực I-an-ta?",
+        options: [
+          "Đã xuất hiện xu thế đa cực.",
+          "Các mâu thuẫn càng sâu sắc.",
+          "Làm suy yếu trật tự hai cực.",
+          "Đã củng cố trật tự hai cực."
+        ],
+        ans: 2,
+        explain: "Sự hòa hoãn giữa hai siêu cường Xô – Mỹ và hai phe Đông – Tây đã làm giảm căng thẳng đối đầu, qua đó làm suy yếu trật tự hai cực I-an-ta."
+      },
+      {
+        id: 18,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Vì sao từ sau Chiến tranh thế giới thứ hai (1945), Mỹ và Liên Xô đối đầu gay gắt?",
+        options: [
+          "Khác nhau về mục tiêu và đường lối chiến lược.",
+          "Do những mâu thuẫn trong hội nghị I-an-ta (1945).",
+          "Mâu thuẫn gay gắt về vấn đề thị trường, thuộc địa.",
+          "Sự cạnh tranh gay gắt về ngành công nghiệp vũ trụ."
+        ],
+        ans: 0,
+        explain: "Liên Xô chủ trương duy trì hòa bình, bảo vệ thành quả CNXH; còn Mỹ mưu đồ làm bá chủ thế giới, chống phá CNXH -> đối lập về mục tiêu và chiến lược."
+      },
+      {
+        id: 19,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Cuộc chiến tranh cục bộ nào sau đây thể hiện rõ nét nhất mâu thuẫn hai cực, hai phe trong Chiến tranh lạnh (1945-1991)?",
+        options: [
+          "Chiến tranh Triều Tiên (1950-1953).",
+          "Chiến tranh vùng Vịnh (1991).",
+          "Chiến tranh Việt Nam (1945-1975).",
+          "Chiến tranh Trung - Ấn (1962)."
+        ],
+        ans: 2,
+        explain: "Chiến tranh Việt Nam (1945–1975) là cuộc đụng đầu lịch sử quyết liệt và kéo dài nhất phản ánh sâu sắc mâu thuẫn hai cực, hai phe."
+      },
+      {
+        id: 20,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Một trong những nguyên nhân dẫn đến sự sụp đổ của Trật tự thế giới hai cực I-an-ta là do",
+        options: [
+          "thắng lợi của phong trào giải phóng dân tộc và ra đời của các quốc gia độc lập.",
+          "các nước tư bản chạy đua sản xuất hàng hóa ồ ạt, dẫn đến lượng cầu ít hơn cung.",
+          "sự phát triển không đồng đều về kinh tế và chính trị của các nước tư bản chủ nghĩa.",
+          "mâu thuẫn về quyền lợi, thuộc địa và thị trường giữa các nước đế quốc thắng trận."
+        ],
+        ans: 0,
+        explain: "Thắng lợi của phong trào giải phóng dân tộc làm sụp đổ hệ thống thuộc địa, xuất hiện hàng trăm quốc gia độc lập, phá vỡ sự chi phối của hai cực."
+      },
+      {
+        id: 21,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "“Chiếm 2/3 dân số, 90% GDP, 80% thương mại toàn cầu”. Những số liệu này đang nói đến các quốc gia",
+        options: [
+          "G20.",
+          "NICs.",
+          "EU.",
+          "ASEAN."
+        ],
+        ans: 0,
+        explain: "Nhóm G20 (20 nền kinh tế lớn nhất thế giới) chiếm khoảng 2/3 dân số, 90% GDP và 80% thương mại toàn cầu."
+      },
+      {
+        id: 22,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Nội dung nào sau đây là nhân tố chủ yếu để tạo nên sức mạnh tổng hợp của mỗi quốc gia hiện nay?",
+        options: [
+          "Đa dân tộc, ngôn ngữ.",
+          "Dân số trẻ và đông đảo.",
+          "Nền tài chính vững chắc.",
+          "Nền văn hóa truyền thống."
+        ],
+        ans: 2,
+        explain: "Trong xu thế phát triển hiện nay, sức mạnh tổng hợp của mỗi quốc gia dựa trên nền sản xuất phồn vinh, nền tài chính vững chắc, công nghệ cao và quốc phòng."
+      },
+      {
+        id: 23,
+        topic: "1",
+        topicName: "LHQ & Trật tự I-an-ta",
+        q: "Nội dung nào sau đây là xu thế phát triển của thế giới sau Chiến tranh lạnh được nhân dân các nước hi vọng, mong muốn trở thành hiện thực?",
+        options: [
+          "Đa cực, đa phe trong đối ngoại quốc tế.",
+          "Liên kết và hội nhập giữa các nước lớn.",
+          "Hòa bình, ổn định để cùng phát triển.",
+          "Phát triển kinh tế, quân sự là trung tâm."
+        ],
+        ans: 2,
+        explain: "Sau Chiến tranh lạnh, hòa bình, ổn định, hợp tác để cùng phát triển vừa là xu thế chủ đạo vừa là nguyện vọng tha thiết của nhân dân thế giới."
+      },
+      {
+        id: 24,
+        topic: "2",
+        topicName: "Tổ chức ASEAN",
+        q: "Một trong những nguyên nhân thúc đẩy sự ra đời của tổ chức ASEAN là",
+        options: [
+          "hợp tác để cùng nhau phát triển.",
+          "thành lập một liên minh quân sự.",
+          "tiến tới thành lập nước Liên bang.",
+          "tổ chức lại trật tự khu vực châu Á."
+        ],
+        ans: 0,
+        explain: "Sau khi giành độc lập, các nước Đông Nam Á gặp nhiều khó khăn nên có nhu cầu liên kết, hợp tác để cùng nhau phát triển và hạn chế ảnh hưởng của các nước lớn."
+      },
+      {
+        id: 25,
+        topic: "2",
+        topicName: "Tổ chức ASEAN",
+        q: "Sự kiện Việt Nam gia nhập ASEAN (1995), đã tác động như thế nào đến sự phát triển của tổ chức này?",
+        options: [
+          "Đập tan âm mưu nô dịch các nước ASEAN.",
+          "Củng cố nền độc lập mới ở Đông Nam Á.",
+          "Đẩy nhanh quá trình phát triển của ASEAN.",
+          "Thúc đẩy nhanh quá trình phi thực dân hóa."
+        ],
+        ans: 2,
+        explain: "Việt Nam gia nhập ASEAN (7/1995) là dấu mốc mở đầu cho quá trình mở rộng thành viên ra toàn Đông Nam Á, đẩy nhanh sự phát triển và nâng cao vị thế của ASEAN."
+      },
+      {
+        id: 26,
+        topic: "2",
+        topicName: "Tổ chức ASEAN",
+        q: "Một trong những thuận lợi cơ bản mà các nước ASEAN có được sau Chiến tranh thế giới thứ hai (1945) là",
+        options: [
+          "đã cơ bản giành được độc lập.",
+          "nhận viện trợ kinh tế của Mỹ.",
+          "khôi phục quan hệ với Nhật.",
+          "thiết lập quan hệ với Liên Xô."
+        ],
+        ans: 0,
+        explain: "Sau Chiến tranh thế giới thứ hai, các nước sáng lập ASEAN đã cơ bản giành được độc lập dân tộc, tạo điều kiện để tập trung xây dựng đất nước và hợp tác khu vực."
+      },
+      {
+        id: 27,
+        topic: "2",
+        topicName: "Tổ chức ASEAN",
+        q: "Nội dung nào sau đây không phản ánh vai trò của tổ chức ASEAN đối với khu vực Đông Nam Á?",
+        options: [
+          "Là nhân tố hàng đầu đảm bảo môi trường hòa bình, ổn định ở khu vực.",
+          "Quyết định sự phát triển kinh tế - xã hội của các quốc gia trong khu vực.",
+          "Củng cố và tăng cường quan hệ hợp tác giữa các nước ở trong khu vực.",
+          "Thúc đẩy sự tăng trưởng về kinh tế của các nước thành viên ASEAN."
+        ],
+        ans: 1,
+        explain: "ASEAN thúc đẩy hợp tác và tăng trưởng kinh tế, nhưng nhân tố quyết định sự phát triển của mỗi quốc gia phải là nội lực của chính quốc gia đó."
+      },
+      {
+        id: 28,
+        topic: "2",
+        topicName: "Tổ chức ASEAN",
+        q: "Quá trình phát triển của Hiệp hội các quốc gia Đông Nam Á từ năm 1967 đến năm 2015 có đặc điểm nào sau đây?",
+        options: [
+          "Xuất phát từ liên minh quân sự phát triển thành tổ chức liên kết kinh tế, chính trị.",
+          "Có sự phát triển từng bước về cơ cấu tổ chức, phạm vi và mức độ hợp tác.",
+          "Trọng tâm của quá trình hợp tác có sự chuyển dịch từng bước từ nội khối sang ngoại khối.",
+          "Quá trình hình thành, phát triển chịu sự chi phối thường xuyên của cuộc Chiến tranh lạnh."
+        ],
+        ans: 1,
+        explain: "Từ 5 nước ban đầu (1967) đến ASEAN 10 (1999), thông qua Hiến chương ASEAN (2007) và hình thành Cộng đồng ASEAN (2015) là bước tiến dần về tổ chức và hợp tác."
+      },
+      {
+        id: 29,
+        topic: "2",
+        topicName: "Tổ chức ASEAN",
+        q: "Quốc gia nào sau đây là thành viên của Cộng đồng ASEAN vào năm 2015?",
+        options: [
+          "Malaixia.",
+          "Cu-ba.",
+          "Ma-rốc.",
+          "Hàn Quốc."
+        ],
+        ans: 0,
+        explain: "Ma-lai-xi-a là một trong 5 quốc gia sáng lập ASEAN và là thành viên của Cộng đồng ASEAN năm 2015."
+      },
+      {
+        id: 30,
+        topic: "2",
+        topicName: "Tổ chức ASEAN",
+        q: "Các nước ASEAN đã kí kết văn kiện nào sau đây vào năm 2007?",
+        options: [
+          "Tuyên bố Ba-li II.",
+          "Tuyên ngôn Quốc tế Nhân quyền.",
+          "Hiến chương Liên hợp quốc.",
+          "Hiến chương ASEAN."
+        ],
+        ans: 3,
+        explain: "Tháng 11/2007, tại Xin-ga-po, các nước thành viên đã kí kết Hiến chương ASEAN nhằm tạo cơ sở pháp lí và khung thể chế cho tổ chức."
+      },
+      {
+        id: 31,
+        topic: "2",
+        topicName: "Tổ chức ASEAN",
+        q: "Một trong những nội dung phản ánh nguyện vọng của các nước Đông Nam Á khi xây dựng Cộng đồng ASEAN là",
+        options: [
+          "một khu vực Đông Nam Á hữu nghị, hợp tác.",
+          "thiết lập một liên minh quân sự Đông Nam Á.",
+          "đoàn kết, hợp tác gạt bỏ ảnh hưởng của Pháp.",
+          "liên kết, hợp tác toàn diện chặt chẽ về mọi mặt."
+        ],
+        ans: 3,
+        explain: "Cộng đồng ASEAN hướng tới mục tiêu liên kết, hợp tác toàn diện và chặt chẽ trên cả 3 trụ cột: Chính trị – An ninh, Kinh tế và Văn hóa – Xã hội."
+      },
+      {
+        id: 32,
+        topic: "2",
+        topicName: "Tổ chức ASEAN",
+        q: "Nội dung nào sau đây là mục tiêu hướng tới của các nước Đông Nam Á khi xây dựng Cộng đồng kinh tế ASEAN?",
+        options: [
+          "thu hẹp khoảng cách giữa các nước ASEAN về dân trí.",
+          "xây dựng khu vực kinh tế có sức cạnh tranh cao.",
+          "xây dựng một ASEAN giàu có, không vũ khí hạt nhân.",
+          "đưa ASEAN trở thành tổ chức liên kết lớn nhất thế giới."
+        ],
+        ans: 1,
+        explain: "Cộng đồng Kinh tế ASEAN (AEC) nhằm tạo ra một thị trường chung thống nhất, có sức cạnh tranh cao và hội nhập sâu vào kinh tế toàn cầu."
+      },
+      {
+        id: 33,
+        topic: "2",
+        topicName: "Tổ chức ASEAN",
+        q: "Tại sao nói các hoạt động hợp tác trong khuôn khổ ASEAN về văn hóa - xã hội thể hiện tính nhân văn sâu sắc?",
+        options: [
+          "Hợp tác toàn diện về văn hóa - xã hội.",
+          "Khuyến khích phát triển giáo dục suốt đời.",
+          "Bảo vệ quyền của các nhóm yếu thế trong xã hội.",
+          "Thúc đẩy bình đẳng xã hội."
+        ],
+        ans: 2,
+        explain: "Cộng đồng Văn hóa – Xã hội ASEAN (ASCC) lấy con người làm trung tâm, chú trọng phúc lợi, an sinh và bảo vệ quyền lợi các nhóm yếu thế."
+      },
+      {
+        id: 34,
+        topic: "2",
+        topicName: "Tổ chức ASEAN",
+        q: "Cộng đồng Chính trị – An ninh ASEAN được xây dựng dựa trên nền tảng nào?",
+        options: [
+          "Sự phát triển các giá trị văn hoá truyền thống lâu đời.",
+          "Những thành quả hợp tác chính trị – kinh tế đã đạt được.",
+          "Tôn trọng những nguyên tắc cơ bản của luật pháp quốc tế.",
+          "Những thành quả hợp tác chính trị – an ninh đã đạt được."
+        ],
+        ans: 3,
+        explain: "Cộng đồng Chính trị – An ninh ASEAN (APSC) kế thừa và phát huy những thành quả hợp tác chính trị – an ninh mà ASEAN đã đạt được."
+      },
+      {
+        id: 35,
+        topic: "2",
+        topicName: "Tổ chức ASEAN",
+        q: "Ý nào sau đây là một trong những nội dung chính của Cộng đồng Kinh tế ASEAN (AEC)?",
+        options: [
+          "Tạo dựng môi trường hòa bình – an ninh ở khu vực.",
+          "Hạn chế ảnh hưởng của các cường quốc đối với khu vực.",
+          "Hợp tác giữa các quốc gia để cùng phát triển.",
+          "Tạo ra một thị trường và cơ sở sản xuất chung."
+        ],
+        ans: 3,
+        explain: "Nội dung cốt lõi của AEC là hình thành một thị trường đơn nhất và cơ sở sản xuất chung, lưu chuyển tự do hàng hóa, dịch vụ, đầu tư và lao động có tay nghề."
+      },
+      {
+        id: 36,
+        topic: "3",
+        topicName: "CM tháng Tám 1945",
+        q: "Một trong những địa phương giành được chính quyền sớm nhất trong Tổng khởi nghĩa tháng Tám năm 1945 là",
+        options: [
+          "Thanh Hóa.",
+          "Hà Tĩnh.",
+          "Hưng Yên.",
+          "Cao Bằng."
+        ],
+        ans: 1,
+        explain: "Bốn tỉnh giành được chính quyền ở tỉnh lị sớm nhất cả nước (ngày 18/8/1945) là Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam."
+      },
+      {
+        id: 37,
+        topic: "3",
+        topicName: "CM tháng Tám 1945",
+        q: "Một trong những địa phương giành được chính quyền sau cùng trong Tổng khởi nghĩa tháng Tám năm 1945 là",
+        options: [
+          "Cần Thơ.",
+          "Đồng Nai Thượng.",
+          "Móng Cái.",
+          "Lai Châu."
+        ],
+        ans: 1,
+        explain: "Hai địa phương giành chính quyền muộn nhất cả nước (ngày 28/8/1945) là Đồng Nai Thượng và Hà Tiên."
+      },
+      {
+        id: 38,
+        topic: "3",
+        topicName: "CM tháng Tám 1945",
+        q: "Tổng khởi nghĩa trên cả nước chính thức được phát động thông qua sự kiện nào sau đây?",
+        options: [
+          "Ngày 13-8-1945, Trung ương Đảng và Tổng bộ Việt Minh ban bố Quân lệnh số 1.",
+          "Ngày 14-8-1945, Hội nghị toàn quốc của Đảng họp ở Tân Trào (Tuyên Quang).",
+          "Ngày 16-8-1945, Đại hội Quốc dân được triệu tập ở Tân Trào (Tuyên Quang).",
+          "Ngày 17-8-1945, Giải phóng quân tiến về giải phóng thị xã Thái Nguyên."
+        ],
+        ans: 0,
+        explain: "23 giờ ngày 13/8/1945, Ủy ban Khởi nghĩa toàn quốc ban bố Quân lệnh số 1, chính thức phát lệnh Tổng khởi nghĩa trên cả nước."
+      },
+      {
+        id: 39,
+        topic: "3",
+        topicName: "CM tháng Tám 1945",
+        q: "Ngày 13 tháng 8 năm 1945, Trung ương Đảng và Tổng bộ Việt Minh đã thành lập",
+        options: [
+          "Đội Việt Nam tuyên truyền giải phóng quân.",
+          "Mặt trận tổ quốc Việt Nam.",
+          "Uỷ ban Khởi nghĩa toàn quốc.",
+          "quân đội quốc gia Việt Nam."
+        ],
+        ans: 2,
+        explain: "Ngay khi nhận được tin Nhật sắp đầu hàng (13/8/1945), Trung ương Đảng và Tổng bộ Việt Minh lập tức thành lập Ủy ban Khởi nghĩa toàn quốc."
+      },
+      {
+        id: 40,
+        topic: "3",
+        topicName: "CM tháng Tám 1945",
+        q: "Một trong những nguyên nhân khách quan dẫn tới thắng lợi của Cách mạng tháng Tám (1945) là",
+        options: [
+          "những thắng lợi của khối Đồng minh.",
+          "sự chuẩn bị của Đảng trong 15 năm.",
+          "tinh thần đoàn kết của nhân dân.",
+          "sự giúp đỡ của Liên Xô, Trung Quốc."
+        ],
+        ans: 0,
+        explain: "Chiến thắng của quân Đồng minh (đặc biệt là Liên Xô đánh tan đạo quân Quan Đông) buộc Nhật đầu hàng, tạo thời cơ khách quan thuận lợi cho Việt Nam."
+      },
+      {
+        id: 41,
+        topic: "3",
+        topicName: "CM tháng Tám 1945",
+        q: "Hành động thể hiện sự nhạy bén, kịp thời của Đảng Cộng sản Đông Dương trước những chuyển biến của tình hình thế giới vào đầu tháng 8/1945 là",
+        options: [
+          "thành lập Ủy ban dân tộc giải phóng Việt Nam.",
+          "triệu tập Hội nghị toàn quốc của Đảng ở Tân Trào.",
+          "đã gấp rút thành lập 19 ban xung phong Nam tiến.",
+          "lập Ủy ban khởi nghĩa toàn quốc, ra Quân lệnh số 1."
+        ],
+        ans: 3,
+        explain: "Ngay khi nghe tin Nhật sắp đầu hàng (13/8/1945), Đảng đã lập tức thành lập Ủy ban Khởi nghĩa toàn quốc và ban bố Quân lệnh số 1."
+      },
+      {
+        id: 42,
+        topic: "3",
+        topicName: "CM tháng Tám 1945",
+        q: "Đại hội Quốc dân họp ở Tân Trào (từ ngày 16 - 17/8/1945) đã",
+        options: [
+          "thông qua 10 chính sách của Việt Minh.",
+          "thành lập khu giải phóng Việt Bắc.",
+          "chuẩn bị cho Tổng khởi nghĩa.",
+          "lập Ủy ban khởi nghĩa."
+        ],
+        ans: 0,
+        explain: "Đại hội Quốc dân Tân Trào tán thành chủ trương Tổng khởi nghĩa, thông qua 10 chính sách của Việt Minh và cử ra Ủy ban Dân tộc Giải phóng Việt Nam."
+      },
+      {
+        id: 43,
+        topic: "3",
+        topicName: "CM tháng Tám 1945",
+        q: "Trong Tổng khởi nghĩa tháng Tám năm 1945, thắng lợi ở Hà Nội, Huế, Sài Gòn có ý nghĩa",
+        options: [
+          "tổng khởi nghĩa giành chính quyền được thắng lợi trong cả nước.",
+          "ảnh hưởng lớn và quyết định đến các địa phương trong cả nước.",
+          "đó là các cuộc khởi nghĩa hình mẫu trong Cách mạng tháng Tám.",
+          "đánh dấu Cách mạng tháng Tám giành được thắng lợi hoàn toàn."
+        ],
+        ans: 1,
+        explain: "Hà Nội (19/8), Huế (23/8) và Sài Gòn (25/8) là ba trung tâm đầu não; thắng lợi ở đây có tác động cổ vũ và quyết định đến thắng lợi cả nước."
+      },
+      {
+        id: 44,
+        topic: "3",
+        topicName: "CM tháng Tám 1945",
+        q: "Thời cơ của Tổng khởi nghĩa tháng Tám được xác định trong khoảng thời gian từ khi",
+        options: [
+          "Nhật đảo chính Pháp đến trước khi quân Đồng minh vào Đông Dương.",
+          "Mỹ tuyên chiến với Nhật đến trước khi quân Đồng minh vào Đông Dương.",
+          "Nhật đảo chính Pháp đến sau khi quân Đồng minh vào Đông Dương.",
+          "Nhật đầu hàng Đồng minh đến trước khi quân Đồng minh vào Đông Dương."
+        ],
+        ans: 3,
+        explain: "Thời cơ ngàn năm có một chỉ tồn tại từ lúc Nhật đầu hàng Đồng minh (15/8/1945) đến trước khi quân Đồng minh vào Đông Dương giải giáp quân Nhật."
+      },
+      {
+        id: 45,
+        topic: "3",
+        topicName: "CM tháng Tám 1945",
+        q: "Nguyên nhân nào sau đây là nhân tố quyết định dẫn tới thắng lợi của Tổng khởi nghĩa tháng Tám (1945)?",
+        options: [
+          "Sự lãnh đạo sáng suốt của Đảng.",
+          "Tinh thần đoàn kết quốc tế vô sản.",
+          "Nhật đầu hàng quân Đồng minh.",
+          "Thắng lợi của Hồng quân Liên Xô."
+        ],
+        ans: 0,
+        explain: "Sự lãnh đạo đúng đắn, sáng suốt của Đảng Cộng sản Đông Dương, đứng đầu là Chủ tịch Hồ Chí Minh, là nhân tố chủ quan quyết định thắng lợi."
+      },
+      {
+        id: 46,
+        topic: "3",
+        topicName: "CM tháng Tám 1945",
+        q: "Thắng lợi của nhân dân Việt Nam trong Cách mạng tháng Tám đã có tác động như thế nào đến phong trào cách mạng thế giới?",
+        options: [
+          "Làm thất bại chiến lược toàn cầu của Mỹ.",
+          "Cổ vũ phong trào cách mạng trên thế giới.",
+          "Góp phần cho sự ra đời của hơn 100 nước.",
+          "Xây dựng vững chắc thành trì cách mạng."
+        ],
+        ans: 1,
+        explain: "Cách mạng tháng Tám thắng lợi đã góp phần cổ vũ mạnh mẽ tinh thần đấu tranh của các dân tộc thuộc địa và nhân dân tiến bộ trên thế giới."
+      },
+      {
+        id: 47,
+        topic: "3",
+        topicName: "CM tháng Tám 1945",
+        q: "Vì sao việc giành được chính quyền ở Hà Nội, Huế, Sài Gòn có tác động quan trọng đến thắng lợi của Cách mạng tháng Tám (1945)?",
+        options: [
+          "Đây là nơi đặt cơ quan đầu não của địch.",
+          "Những tỉnh này giàu có, nhiều tài nguyên.",
+          "Lực lượng địch ở đây bố trí mỏng và yếu.",
+          "Đã tiêu diệt hết lực lượng của quân Nhật."
+        ],
+        ans: 0,
+        explain: "Hà Nội, Huế, Sài Gòn là các đô thị lớn, nơi tập trung cơ quan đầu não chính trị – quân sự của kẻ thù nên đánh sập ở đây sẽ làm tê liệt bộ máy cai trị."
+      },
+      {
+        id: 48,
+        topic: "3",
+        topicName: "CM tháng Tám 1945",
+        q: "Một trong những bài học được rút ra từ Cách mạng tháng Tám năm 1945 có ý nghĩa quan trọng trong công cuộc xây dựng và phát triển đất nước hiện nay là",
+        options: [
+          "tận dụng, phát huy truyền thống đoàn kết của nhân dân ba nước Đông Dương.",
+          "kết hợp xây dựng lực lượng vũ trang với sức mạnh của lực lượng quốc tế.",
+          "cần dự đoán chính xác và nhanh chóng nắm bắt thời cơ để giành thắng lợi.",
+          "linh hoạt, quyết đoán trong việc kết hợp các hình thức đấu tranh ngoại giao."
+        ],
+        ans: 2,
+        explain: "Nghệ thuật nhận định tình hình, dự đoán chính xác và kiên quyết chớp thời cơ của Cách mạng tháng Tám vẫn nguyên giá trị trong công cuộc đổi mới, hội nhập."
+      },
+      {
+        id: 49,
+        topic: "3",
+        topicName: "CM tháng Tám 1945",
+        q: "Cách mạng tháng Tám 1945 ở Việt Nam được đánh giá là cuộc cách mạng giải phóng dân tộc, đồng thời mang tính dân chủ vì lí do sau đây?",
+        options: [
+          "Là một bộ phận của các lực lượng hoà bình, tiến bộ chống chủ nghĩa phát xít.",
+          "Đã lật đổ chế độ phong kiến và xoá bỏ hoàn toàn các tàn tích của chế độ cũ.",
+          "Hoàn thành mục tiêu chiến lược của mạng là độc lập và ruộng đất cho dân cày.",
+          "Cuộc cách mạng thực hiện thành công khẩu hiệu “Người cày có ruộng” trên cả nước."
+        ],
+        ans: 0,
+        explain: "Cách mạng tháng Tám đứng về phe Đồng minh dân chủ chống phát xít, đồng thời xóa bỏ chế độ quân chủ chuyên chế và đem lại quyền tự do dân chủ cho nhân dân."
+      },
+      {
+        id: 50,
+        topic: "3",
+        topicName: "CM tháng Tám 1945",
+        q: "Nội dung nào sau đây là nguyên nhân chủ quan dẫn đến thắng lợi của Cách mạng tháng Tám năm 1945 ở Việt Nam?",
+        options: [
+          "Có sự ủng hộ to lớn của các nước xã hội chủ nghĩa.",
+          "Phát xít Nhật tuyên bố đầu hàng quân Đồng minh.",
+          "Phát xít Đức chưa kịp tiến quân vào Đông Dương.",
+          "Lực lượng cách mạng được xây dựng và rèn luyện."
+        ],
+        ans: 3,
+        explain: "Lực lượng chính trị và lực lượng vũ trang được Đảng dày công xây dựng, rèn luyện qua 15 năm chuẩn bị (1930–1945) là nguyên nhân chủ quan cốt lõi."
+      }
+    ];
 
-    function saveProgress() {
+    /* =====================================================================
+       2. TRẠNG THÁI ỨNG DỤNG & LƯU TRỮ LOCALSTORAGE
+       ===================================================================== */
+    const STORAGE_KEY = "su12_hki_50_state_v1";
+
+    let appState = {
+      mode: "practice",          // "practice" | "exam"
+      practiceAnswers: {},       // { [questionId]: selectedOptionIndex }
+      starredIds: [],            // [questionId, ...]
+      topicFilter: "all",        // "all" | "1" | "2" | "3"
+      statusFilter: "all",       // "all" | "unanswered" | "wrong" | "starred"
+      showKeyMode: false         // Hiện sẵn đáp án đúng để học thuộc
+    };
+
+    let examState = {
+      presetCount: 40,
+      presetMins: 45,
+      inProgress: false,
+      submitted: false,
+      questions: [],             // Mảng câu hỏi đã chuẩn bị cho đề thi
+      answers: {},               // { [examIdx]: selectedOptionIdx }
+      secondsLeft: 45 * 60,
+      secondsElapsed: 0,
+      timerId: null,
+      showWrongOnly: false
+    };
+
+    function loadSavedState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...checkedSet]));
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState.practiceAnswers = parsed.practiceAnswers || {};
+          appState.starredIds = Array.isArray(parsed.starredIds) ? parsed.starredIds : [];
+        }
       } catch (e) {}
     }
 
-    const appState = {
-      ledOn: true,
-      deepSleep: false,
-      brightness: 90,
-      charging: false,
-      audioPlaying: true,
-      labelMode: 'compact', // 'compact' | 'hover' | 'hidden'
-      activeFilter: 'ALL',
-      selectedWireId: null,
-      hoveredWireId: null,
-      hoveredComponentId: null
-    };
-
-    // =========================================================================
-    // 2. THREE.JS SCENE & UNRESTRICTED 360° SPHERICAL ORBIT CONTROLS
-    // =========================================================================
-    const canvas = document.getElementById('threeCanvas');
-    const container = document.getElementById('canvasContainer');
-
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-    const scene = new THREE.Scene();
-
-    const camera = new THREE.PerspectiveCamera(42, 16 / 10, 0.1, 120);
-    camera.position.set(0.3, 7.2, 13.8);
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.07;
-    controls.screenSpacePanning = true;
-    controls.rotateSpeed = 0.85;
-    controls.panSpeed = 0.9;
-    controls.zoomSpeed = 1.15;
-    // Unrestricted 360-degree horizontal & full top-to-underneath vertical spherical orbit
-    controls.minAzimuthAngle = -Infinity;
-    controls.maxAzimuthAngle = Infinity;
-    controls.minPolarAngle = 0.01;
-    controls.maxPolarAngle = Math.PI * 0.96;
-    controls.minDistance = 2.0;
-    controls.maxDistance = 32.0;
-    controls.target.set(0.3, 2.4, -0.2);
-    controls.update();
-
-    const camAnim = {
-      active: false,
-      goalTarget: new THREE.Vector3(0.3, 2.4, -0.2),
-      goalPos: new THREE.Vector3(0.3, 7.2, 13.8)
-    };
-
-    controls.addEventListener('start', () => {
-      camAnim.active = false;
-    });
-
-    const CAMERA_PRESETS = {
-      overview:   { target: [0.3, 2.4, -0.2],  pos: [0.3, 7.2, 13.8] },
-      roofTop:    { target: [2.2, 4.9, -0.6],  pos: [2.2, 9.5, 3.0] },
-      underRoof:  { target: [2.2, 4.8, -0.6],  pos: [0.2, 3.2, 2.9] },
-      breadboard: { target: [0.2, 0.4, 0.6],   pos: [0.2, 7.2, 1.8] },
-      power:      { target: [-4.4, 0.4, -0.2], pos: [-6.4, 3.8, 4.6] },
-      esp_tft:    { target: [-0.1, 0.9, -0.2], pos: [0.4, 3.9, 5.2] }
-    };
-
-    function flyCameraTo(targetVec, posVec) {
-      camAnim.goalTarget.copy(targetVec);
-      camAnim.goalPos.copy(posVec);
-      camAnim.active = true;
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practiceAnswers: appState.practiceAnswers,
+          starredIds: appState.starredIds
+        }));
+      } catch (e) {}
     }
 
-    function setCameraPreset(key) {
-      const p = CAMERA_PRESETS[key];
-      if (!p) return;
-      flyCameraTo(
-        new THREE.Vector3(p.target[0], p.target[1], p.target[2]),
-        new THREE.Vector3(p.pos[0], p.pos[1], p.pos[2])
-      );
-      document.querySelectorAll('.cam-btn').forEach(btn => {
-        const active = btn.dataset.cam === key;
-        if (active) {
-          btn.className = 'cam-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-amber-500 text-slate-950';
-        } else if (btn.dataset.cam === 'roofTop' || btn.dataset.cam === 'underRoof') {
-          btn.className = 'cam-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-slate-800 text-amber-200 border border-amber-500/30 hover:bg-slate-700';
-        } else {
-          btn.className = 'cam-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700';
-        }
-      });
+    /* =====================================================================
+       3. CHUYỂN ĐỔI CHẾ ĐỘ & TIỆN ÍCH UI
+       ===================================================================== */
+    function switchMode(newMode) {
+      appState.mode = newMode;
+      const tabP = document.getElementById("tabPractice");
+      const tabE = document.getElementById("tabExam");
+      const viewP = document.getElementById("practiceView");
+      const viewE = document.getElementById("examView");
+
+      if (newMode === "practice") {
+        tabP.classList.add("active");
+        tabE.classList.remove("active");
+        viewP.classList.remove("hidden");
+        viewE.classList.add("hidden");
+        renderPracticeList();
+      } else {
+        tabE.classList.add("active");
+        tabP.classList.remove("active");
+        viewE.classList.remove("hidden");
+        viewP.classList.add("hidden");
+      }
     }
 
-    function panScreen(dx, dy) {
-      camAnim.active = false;
-      const forward = new THREE.Vector3();
-      camera.getWorldDirection(forward);
-      const right = new THREE.Vector3().crossVectors(forward, camera.up).normalize();
-      const up = new THREE.Vector3().crossVectors(right, forward).normalize();
-      const distScale = camera.position.distanceTo(controls.target) * 0.045;
-
-      const offset = new THREE.Vector3()
-        .addScaledVector(right, dx * distScale)
-        .addScaledVector(up, dy * distScale);
-
-      controls.target.add(offset);
-      camera.position.add(offset);
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
     }
 
-    function zoomStep(factor) {
-      camAnim.active = false;
-      const offset = new THREE.Vector3().subVectors(camera.position, controls.target);
-      const newLen = Math.max(controls.minDistance, Math.min(controls.maxDistance, offset.length() * factor));
-      offset.setLength(newLen);
-      camera.position.copy(controls.target).add(offset);
-    }
-
-    // =========================================================================
-    // 3. LIGHTING & BASE CHASSIS
-    // =========================================================================
-    const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.78);
-    scene.add(ambientLight);
-
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.88);
-    dirLight.position.set(6, 15, 9);
-    dirLight.castShadow = true;
-    dirLight.shadow.mapSize.width = 1024;
-    dirLight.shadow.mapSize.height = 1024;
-    scene.add(dirLight);
-
-    const fillLight = new THREE.DirectionalLight(0x93c5fd, 0.35);
-    fillLight.position.set(-8, 6, -6);
-    scene.add(fillLight);
-
-    const roofWarmLight = new THREE.PointLight(0xffb703, 1.8, 7.5, 1.6);
-    roofWarmLight.position.set(2.2, 4.45, -1.1);
-    scene.add(roofWarmLight);
-
-    const gridHelper = new THREE.GridHelper(16, 16, 0x1e293b, 0x0f172a);
-    gridHelper.position.y = 0.0;
-    scene.add(gridHelper);
-
-    const rootGroup = new THREE.Group();
-    scene.add(rootGroup);
-
-    const basePlatform = new THREE.Mesh(
-      new THREE.BoxGeometry(11.4, 0.24, 6.8),
-      new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.75, metalness: 0.15 })
-    );
-    basePlatform.position.set(-0.1, 0.12, 0.45);
-    basePlatform.receiveShadow = true;
-    rootGroup.add(basePlatform);
-
-    // =========================================================================
-    // 4. 400-HOLE MB-102 BREADBOARD AT (0.2, 0.15, 0.6)
-    // =========================================================================
-    const BB = {
-      cx: 0.2,
-      cz: 0.6,
-      width: 4.6,
-      height: 0.22,
-      depth: 3.2,
-      bottomY: 0.24,
-      topY: 0.46,
-      pitch: 0.145
-    };
-
-    function colX(col) {
-      return BB.cx + (col - 15.5) * BB.pitch;
-    }
-
-    const ROW_Z = {
-      'TOP-': BB.cz - 1.38,
-      'TOP+': BB.cz - 1.19,
-      'A':    BB.cz - 0.88,
-      'B':    BB.cz - 0.735,
-      'C':    BB.cz - 0.59,
-      'D':    BB.cz - 0.445,
-      'E':    BB.cz - 0.30,
-      'F':    BB.cz + 0.30,
-      'G':    BB.cz + 0.445,
-      'H':    BB.cz + 0.59,
-      'I':    BB.cz + 0.735,
-      'J':    BB.cz + 0.88,
-      'BOT+': BB.cz + 1.19,
-      'BOT-': BB.cz + 1.38
-    };
-
-    function bbHole(row, col) {
-      return new THREE.Vector3(colX(col), BB.topY, ROW_Z[row]);
-    }
-
-    function createBreadboardTopTexture() {
-      const c = document.createElement('canvas');
-      c.width = 1024;
-      c.height = 712;
-      const g = c.getContext('2d');
-
-      g.fillStyle = '#f1f5f9';
-      g.fillRect(0, 0, 1024, 712);
-
-      g.fillStyle = '#cbd5e1';
-      g.fillRect(16, 318, 992, 76);
-
-      const toPxX = (xWorld) => ((xWorld - (BB.cx - BB.width * 0.5)) / BB.width) * 1024;
-      const toPxZ = (zWorld) => ((zWorld - (BB.cz - BB.depth * 0.5)) / BB.depth) * 712;
-
-      const drawStripe = (zWorld, color) => {
-        g.fillStyle = color;
-        g.fillRect(36, toPxZ(zWorld) - 3, 952, 6);
+    function openModal(title, body, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").textContent = body;
+      const btn = document.getElementById("modalConfirmBtn");
+      btn.onclick = () => {
+        closeModal();
+        if (onConfirm) onConfirm();
       };
-      drawStripe(ROW_Z['TOP-'] - 0.09, '#2563eb');
-      drawStripe(ROW_Z['TOP+'] + 0.09, '#dc2626');
-      drawStripe(ROW_Z['BOT+'] - 0.09, '#ea580c');
-      drawStripe(ROW_Z['BOT-'] + 0.09, '#2563eb');
-
-      g.font = 'bold 16px monospace';
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
-      ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'].forEach(r => {
-        const py = toPxZ(ROW_Z[r]);
-        g.fillStyle = '#475569';
-        g.fillText(r, 20, py);
-        g.fillText(r, 1004, py);
-      });
-
-      g.font = 'bold 14px monospace';
-      g.fillStyle = '#2563eb';
-      g.fillText('-', 20, toPxZ(ROW_Z['TOP-']));
-      g.fillText('-', 20, toPxZ(ROW_Z['BOT-']));
-      g.fillStyle = '#dc2626';
-      g.fillText('+5V', 22, toPxZ(ROW_Z['TOP+']));
-      g.fillStyle = '#ea580c';
-      g.fillText('+3V', 22, toPxZ(ROW_Z['BOT+']));
-
-      g.fillStyle = '#334155';
-      g.font = 'bold 15px monospace';
-      [1, 5, 10, 15, 20, 25, 30].forEach(col => {
-        const px = toPxX(colX(col));
-        g.fillText(String(col), px, toPxZ(ROW_Z['A']) - 22);
-        g.fillText(String(col), px, toPxZ(ROW_Z['J']) + 22);
-      });
-
-      const tex = new THREE.CanvasTexture(c);
-      tex.anisotropy = 4;
-      return tex;
+      document.getElementById("customModal").classList.add("open");
     }
 
-    let breadboardBodyMesh = null;
+    function closeModal() {
+      document.getElementById("customModal").classList.remove("open");
+    }
 
-    function buildBreadboard() {
-      const grp = new THREE.Group();
-      const sideMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.6 });
-      const topMat = new THREE.MeshStandardMaterial({ map: createBreadboardTopTexture(), roughness: 0.55 });
+    /* =====================================================================
+       4. LOGIC CHẾ ĐỘ ÔN TẬP TỪNG CÂU
+       ===================================================================== */
+    function updatePracticeStats() {
+      const total = QUESTIONS_DB.length;
+      const answeredIds = Object.keys(appState.practiceAnswers).map(Number);
+      let correctCount = 0;
+      let wrongCount = 0;
 
-      breadboardBodyMesh = new THREE.Mesh(
-        new THREE.BoxGeometry(BB.width, BB.height, BB.depth),
-        [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]
-      );
-      breadboardBodyMesh.position.set(BB.cx, BB.bottomY + BB.height * 0.5, BB.cz);
-      breadboardBodyMesh.castShadow = true;
-      breadboardBodyMesh.receiveShadow = true;
-      grp.add(breadboardBodyMesh);
-
-      const holeGeo = new THREE.BoxGeometry(0.055, 0.015, 0.055);
-      const holeMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
-      const holePositions = [];
-
-      for (let c = 1; c <= 30; c++) {
-        if (c % 6 !== 0) {
-          holePositions.push(bbHole('TOP-', c), bbHole('TOP+', c), bbHole('BOT+', c), bbHole('BOT-', c));
+      answeredIds.forEach(id => {
+        const qObj = QUESTIONS_DB.find(item => item.id === id);
+        if (qObj) {
+          if (appState.practiceAnswers[id] === qObj.ans) correctCount++;
+          else wrongCount++;
         }
-        ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'].forEach(r => {
-          holePositions.push(bbHole(r, c));
-        });
-      }
-
-      const instHoles = new THREE.InstancedMesh(holeGeo, holeMat, holePositions.length);
-      const dummy = new THREE.Object3D();
-      holePositions.forEach((pos, i) => {
-        dummy.position.set(pos.x, pos.y + 0.003, pos.z);
-        dummy.updateMatrix();
-        instHoles.setMatrixAt(i, dummy.matrix);
-      });
-      grp.add(instHoles);
-      rootGroup.add(grp);
-    }
-    buildBreadboard();
-
-    // =========================================================================
-    // 5. HARDWARE MODULES (BASE, HOLLOW COLUMN, & 3-TIER WOODEN ROOF)
-    // =========================================================================
-    const PINS = {};
-    const componentPickMeshes = [];
-    const componentMeshGroups = new Map();
-
-    function registerComponentGroup(id, info, meshes) {
-      componentMeshGroups.set(id, { info, meshes });
-      meshes.forEach(m => {
-        m.userData.compId = id;
-        m.userData.compInfo = info;
-        componentPickMeshes.push(m);
-      });
-    }
-
-    function buildPowerAndAudioModules() {
-      // 1. 18650 Battery Holder + 3.7V Cell at (-4.8, 0.25, -1.2)
-      const holder = new THREE.Mesh(
-        new THREE.BoxGeometry(2.25, 0.36, 0.96),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65 })
-      );
-      holder.position.set(-4.8, 0.42, -1.2);
-      rootGroup.add(holder);
-
-      const cell = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.32, 0.32, 1.92, 24),
-        new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.35, metalness: 0.2 })
-      );
-      cell.rotation.z = Math.PI * 0.5;
-      cell.position.set(-4.8, 0.61, -1.2);
-      rootGroup.add(cell);
-
-      const posCap = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.14, 0.14, 0.1, 16),
-        new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.8, roughness: 0.2 })
-      );
-      posCap.rotation.z = Math.PI * 0.5;
-      posCap.position.set(-3.8, 0.61, -1.2);
-      rootGroup.add(posCap);
-
-      registerComponentGroup('lbl_bat', {
-        shortName: 'Pin 18650',
-        fullName: 'Pin Lithium 18650 (3.7V–4.2V) + Đế nhựa 1 cell',
-        detail: 'Dây Đỏ (+) → B+, Dây Đen (−) → B- trên bo sạc xả 5V 2A'
-      }, [holder, cell, posCap]);
-
-      PINS.BAT_PLUS  = new THREE.Vector3(-3.68, 0.46, -1.40);
-      PINS.BAT_MINUS = new THREE.Vector3(-3.68, 0.46, -1.00);
-
-      // 2. 5V 2A Type-C Boost-Charge Board at (-4.6, 0.25, 0.7)
-      const chgPcb = new THREE.Mesh(
-        new THREE.BoxGeometry(1.65, 0.12, 1.15),
-        new THREE.MeshStandardMaterial({ color: 0x059669, roughness: 0.45 })
-      );
-      chgPcb.position.set(-4.6, 0.30, 0.7);
-      rootGroup.add(chgPcb);
-
-      const usbC = new THREE.Mesh(
-        new THREE.BoxGeometry(0.36, 0.18, 0.48),
-        new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.85, roughness: 0.25 })
-      );
-      usbC.position.set(-5.4, 0.41, 0.7);
-      rootGroup.add(usbC);
-
-      const coil = new THREE.Mesh(
-        new THREE.BoxGeometry(0.45, 0.2, 0.45),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 })
-      );
-      coil.position.set(-4.6, 0.45, 0.7);
-      rootGroup.add(coil);
-
-      const chgLedMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-      const chgLed = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.08, 0.14), chgLedMat);
-      chgLed.position.set(-5.1, 0.38, 0.32);
-      rootGroup.add(chgLed);
-      window.chgLedMat = chgLedMat;
-
-      registerComponentGroup('lbl_chg', {
-        shortName: 'Sạc Xả 5V',
-        fullName: 'Mạch Sạc Xả Tăng Áp 5V 2A Type-C (Bo gộp)',
-        detail: 'OUT+ → Thanh Đỏ Sau (+5V), OUT- → Thanh Xanh Sau (GND)'
-      }, [chgPcb, usbC, coil]);
-
-      PINS.CHG_B_PLUS    = new THREE.Vector3(-3.86, 0.36, 0.32);
-      PINS.CHG_B_MINUS   = new THREE.Vector3(-3.86, 0.36, 0.58);
-      PINS.CHG_OUT_PLUS  = new THREE.Vector3(-3.86, 0.36, 0.86);
-      PINS.CHG_OUT_MINUS = new THREE.Vector3(-3.86, 0.36, 1.12);
-
-      // 3. Bluetooth Module MH-M38 at (-4.6, 0.25, 2.3)
-      const btPcb = new THREE.Mesh(
-        new THREE.BoxGeometry(1.48, 0.12, 0.86),
-        new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.45 })
-      );
-      btPcb.position.set(-4.6, 0.30, 2.3);
-      rootGroup.add(btPcb);
-
-      const btChip = new THREE.Mesh(
-        new THREE.BoxGeometry(0.42, 0.08, 0.42),
-        new THREE.MeshStandardMaterial({ color: 0x0f172a })
-      );
-      btChip.position.set(-4.6, 0.38, 2.3);
-      rootGroup.add(btChip);
-
-      registerComponentGroup('lbl_bt', {
-        shortName: 'MH-M38',
-        fullName: 'Mạch Thu Âm Thanh Bluetooth MH-M38 Type-C',
-        detail: '5V → Thanh Đỏ Sau, GND → Thanh Xanh Trước, L+/L- → Loa 4R 3W'
-      }, [btPcb, btChip]);
-
-      PINS.BT_5V  = new THREE.Vector3(-3.95, 0.36, 2.04);
-      PINS.BT_GND = new THREE.Vector3(-3.95, 0.36, 2.30);
-      PINS.BT_LP  = new THREE.Vector3(-3.95, 0.36, 2.56);
-
-      // 4. Round 4R 3W 40mm Speaker at (-2.5, 0.35, 2.7)
-      const spkBody = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.66, 0.62, 0.44, 28),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 })
-      );
-      spkBody.position.set(-2.5, 0.46, 2.7);
-      rootGroup.add(spkBody);
-
-      const spkCone = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.52, 0.24, 0.14, 24),
-        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.7 })
-      );
-      spkCone.position.set(-2.5, 0.65, 2.7);
-      rootGroup.add(spkCone);
-
-      const spkDome = new THREE.Mesh(
-        new THREE.SphereGeometry(0.21, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.5),
-        new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.4 })
-      );
-      spkDome.position.set(-2.5, 0.65, 2.7);
-      rootGroup.add(spkDome);
-
-      const waveRing = new THREE.Mesh(
-        new THREE.RingGeometry(0.70, 0.78, 32),
-        new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.65 })
-      );
-      waveRing.rotation.x = -Math.PI * 0.5;
-      waveRing.position.set(-2.5, 0.71, 2.7);
-      rootGroup.add(waveRing);
-      window.spkWaveRing = waveRing;
-
-      registerComponentGroup('lbl_spk', {
-        shortName: 'Loa 3W',
-        fullName: 'Loa Tròn Toàn Dải 4 Ohm 3W (40mm)',
-        detail: 'Hàn trực tiếp vào giắc L+ / L- của mạch MH-M38 (cách ly GND)'
-      }, [spkBody, spkCone, spkDome]);
-
-      PINS.SPK_TERMINAL = new THREE.Vector3(-3.12, 0.44, 2.65);
-    }
-    buildPowerAndAudioModules();
-
-    // --- Live TFT Display Texture ---
-    function createTftCanvasTexture() {
-      const c = document.createElement('canvas');
-      c.width = 256;
-      c.height = 320;
-      const g = c.getContext('2d');
-      const tex = new THREE.CanvasTexture(c);
-      tex.minFilter = THREE.LinearFilter;
-      tex.magFilter = THREE.LinearFilter;
-
-      function updateTexture() {
-        g.clearRect(0, 0, 256, 320);
-        if (appState.deepSleep) {
-          g.fillStyle = '#070312';
-          g.fillRect(0, 0, 256, 320);
-          g.strokeStyle = '#6b21a8';
-          g.lineWidth = 4;
-          g.strokeRect(8, 8, 240, 304);
-
-          g.fillStyle = '#c084fc';
-          g.font = 'bold 24px Inter, sans-serif';
-          g.textAlign = 'center';
-          g.fillText('DEEP SLEEP', 128, 128);
-
-          g.fillStyle = '#e9d5ff';
-          g.font = 'bold 21px monospace';
-          g.fillText('SLEEPING (0.01mA)', 128, 168);
-
-          g.fillStyle = '#94a3b8';
-          g.font = '15px Inter, sans-serif';
-          g.fillText('Chạm Nóc 2s để bật lại', 128, 215);
-        } else {
-          const grad = g.createLinearGradient(0, 0, 0, 320);
-          grad.addColorStop(0, '#0f172a');
-          grad.addColorStop(1, '#1e1b4b');
-          g.fillStyle = grad;
-          g.fillRect(0, 0, 256, 320);
-
-          g.fillStyle = '#0284c7';
-          g.fillRect(0, 0, 256, 34);
-          g.fillStyle = '#ffffff';
-          g.font = 'bold 14px Inter, sans-serif';
-          g.textAlign = 'left';
-          g.fillText('LĂNG BÁC • WiFi OK', 12, 22);
-          g.textAlign = 'right';
-          g.fillText('100%', 244, 22);
-
-          g.fillStyle = '#fbbf24';
-          g.font = '800 56px monospace';
-          g.textAlign = 'center';
-          g.fillText('19:48', 128, 114);
-
-          g.fillStyle = '#94a3b8';
-          g.font = '600 15px Inter, sans-serif';
-          g.fillText('Thứ Sáu • 13/11/2026', 128, 144);
-
-          g.fillStyle = 'rgba(15, 23, 42, 0.85)';
-          g.fillRect(18, 166, 220, 74);
-          g.strokeStyle = '#38bdf8';
-          g.lineWidth = 2;
-          g.strokeRect(18, 166, 220, 74);
-
-          g.fillStyle = '#38bdf8';
-          g.font = 'bold 28px monospace';
-          g.fillText('28.5°C', 86, 212);
-
-          g.fillStyle = '#34d399';
-          g.font = 'bold 24px monospace';
-          g.fillText('65%', 194, 211);
-
-          g.fillStyle = appState.ledOn ? 'rgba(245, 158, 11, 0.25)' : 'rgba(51, 65, 85, 0.5)';
-          g.fillRect(18, 256, 220, 44);
-          g.fillStyle = appState.ledOn ? '#fde68a' : '#94a3b8';
-          g.font = 'bold 16px Inter, sans-serif';
-          g.fillText(appState.ledOn ? `ĐÈN NÓC: SÁNG (${appState.brightness}%)` : 'ĐÈN NÓC: ĐANG TẮT', 128, 284);
-        }
-        tex.needsUpdate = true;
-      }
-
-      updateTexture();
-      return { tex, updateTexture };
-    }
-
-    const tftScreenCtrl = createTftCanvasTexture();
-
-    function buildCenterModules() {
-      // 1. ESP32-C3 Super Mini at Columns 2..9 across Center Trench (Rows E & F)
-      // Row E (Cols 2..9): GPIO 5, 6, 7, 8, 9, 10, 20, 21
-      // Row F (Cols 2..9): 5V, GND, 3V3, GPIO 4, GPIO 3, GPIO 2, GPIO 1, GPIO 0
-      const espCenterX = (colX(2) + colX(9)) * 0.5;
-      const espPcb = new THREE.Mesh(
-        new THREE.BoxGeometry(1.18, 0.09, 0.72),
-        new THREE.MeshStandardMaterial({ color: 0x581c87, roughness: 0.4 })
-      );
-      espPcb.position.set(espCenterX, 0.61, BB.cz);
-      rootGroup.add(espPcb);
-
-      const rfShield = new THREE.Mesh(
-        new THREE.BoxGeometry(0.56, 0.11, 0.52),
-        new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.85, roughness: 0.2 })
-      );
-      rfShield.position.set(espCenterX + 0.06, 0.70, BB.cz);
-      rootGroup.add(rfShield);
-
-      const antenna = new THREE.Mesh(
-        new THREE.BoxGeometry(0.20, 0.05, 0.50),
-        new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 })
-      );
-      antenna.position.set(espCenterX + 0.46, 0.67, BB.cz);
-      rootGroup.add(antenna);
-
-      const espUsb = new THREE.Mesh(
-        new THREE.BoxGeometry(0.24, 0.14, 0.34),
-        new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.25 })
-      );
-      espUsb.position.set(espCenterX - 0.58, 0.69, BB.cz);
-      rootGroup.add(espUsb);
-
-      const pinGeo = new THREE.CylinderGeometry(0.018, 0.018, 0.18, 8);
-      const pinMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.85, roughness: 0.2 });
-      for (let c = 2; c <= 9; c++) {
-        const pE = new THREE.Mesh(pinGeo, pinMat);
-        pE.position.set(colX(c), 0.52, ROW_Z['E']);
-        rootGroup.add(pE);
-
-        const pF = new THREE.Mesh(pinGeo, pinMat);
-        pF.position.set(colX(c), 0.52, ROW_Z['F']);
-        rootGroup.add(pF);
-      }
-
-      registerComponentGroup('lbl_esp', {
-        shortName: 'ESP32-C3',
-        fullName: 'ESP32-C3 Super Mini (Cột 2–9 • Tránh chân strapping 2, 8, 9)',
-        detail: 'Hàng E (2–9): GPIO 5,6,7,8,9,10,20,21 • Hàng F (2–9): 5V,GND,3V3,4,3,2,1,0'
-      }, [espPcb, rfShield, antenna, espUsb]);
-
-      // 2. 1.8" ST7735 TFT Display plugged directly into Row A, Columns 14..21
-      const tftCenterX = (colX(14) + colX(21)) * 0.5;
-      const tftZ = ROW_Z['A'];
-
-      const tftBoard = new THREE.Mesh(
-        new THREE.BoxGeometry(1.36, 1.48, 0.10),
-        new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.45 })
-      );
-      tftBoard.position.set(tftCenterX, 1.31, tftZ);
-      tftBoard.castShadow = true;
-      rootGroup.add(tftBoard);
-
-      const tftScreen = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.16, 1.28),
-        new THREE.MeshBasicMaterial({ map: tftScreenCtrl.tex })
-      );
-      tftScreen.position.set(tftCenterX, 1.33, tftZ + 0.055);
-      rootGroup.add(tftScreen);
-
-      for (let c = 14; c <= 21; c++) {
-        const pin = new THREE.Mesh(pinGeo, pinMat);
-        pin.position.set(colX(c), 0.53, tftZ);
-        rootGroup.add(pin);
-      }
-
-      registerComponentGroup('lbl_tft', {
-        shortName: 'TFT 1.8"',
-        fullName: 'Màn hình TFT 1.8" SPI ST7735 (Cắm thẳng A14–A21)',
-        detail: 'SCK=GPIO6 (A3), SDA=GPIO7 (A4), RES=GPIO20 (A8), DC=GPIO21 (A9), CS=GPIO1 (J8)'
-      }, [tftBoard, tftScreen]);
-
-      // 3. DHT11 Sensor plugged into Row A, Columns 24..26
-      const dhtCenterX = colX(25);
-      const dhtZ = ROW_Z['A'];
-      const dhtBody = new THREE.Mesh(
-        new THREE.BoxGeometry(0.56, 0.64, 0.28),
-        new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.45 })
-      );
-      dhtBody.position.set(dhtCenterX, 0.89, dhtZ);
-      rootGroup.add(dhtBody);
-
-      const silverPinMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.2 });
-      for (let c = 24; c <= 26; c++) {
-        const pin = new THREE.Mesh(pinGeo, silverPinMat);
-        pin.position.set(colX(c), 0.53, dhtZ);
-        rootGroup.add(pin);
-      }
-
-      registerComponentGroup('lbl_dht', {
-        shortName: 'DHT11',
-        fullName: 'Cảm biến Nhiệt độ & Độ ẩm DHT11 (Cắm thẳng A24–A26)',
-        detail: 'VCC (B24) → +3.3V, DATA (B25) → GPIO 4 (J5), GND (B26) → GND'
-      }, [dhtBody]);
-    }
-    buildCenterModules();
-
-    // --- Right Zone: XY-MOS MOSFET, Hollow Column, & Architectural 3-Tier Wooden Roof ---
-    let roofHitMeshes = [];
-    let roofLedBulbMeshes = [];
-    let lightConeMesh = null;
-
-    function createWoodPlankTexture() {
-      const c = document.createElement('canvas');
-      c.width = 512;
-      c.height = 512;
-      const g = c.getContext('2d');
-
-      g.fillStyle = '#c27118';
-      g.fillRect(0, 0, 512, 512);
-
-      // Horizontal popsicle-stick wood slats & subtle grain lines
-      for (let y = 0; y < 512; y += 32) {
-        g.fillStyle = (y / 32) % 2 === 0 ? 'rgba(255, 224, 178, 0.14)' : 'rgba(92, 45, 8, 0.14)';
-        g.fillRect(0, y, 512, 30);
-        g.fillStyle = 'rgba(69, 26, 3, 0.55)';
-        g.fillRect(0, y + 30, 512, 2);
-      }
-
-      // Subtle capacitive touch zone ring engraved on top deck
-      g.strokeStyle = 'rgba(254, 243, 199, 0.45)';
-      g.lineWidth = 4;
-      g.beginPath();
-      g.arc(256, 256, 72, 0, Math.PI * 2);
-      g.stroke();
-
-      g.fillStyle = 'rgba(254, 243, 199, 0.72)';
-      g.font = 'bold 20px Inter, sans-serif';
-      g.textAlign = 'center';
-      g.fillText('CHẠM NÓC LĂNG', 256, 262);
-
-      const tex = new THREE.CanvasTexture(c);
-      tex.anisotropy = 4;
-      return tex;
-    }
-
-    function buildRightAndRoofModules() {
-      // 1. XY-MOS MOSFET PWM Module at (4.3, 0.25, 1.5)
-      const mosPcb = new THREE.Mesh(
-        new THREE.BoxGeometry(1.55, 0.12, 1.35),
-        new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.45 })
-      );
-      mosPcb.position.set(4.3, 0.30, 1.5);
-      rootGroup.add(mosPcb);
-
-      const mosChip = new THREE.Mesh(
-        new THREE.BoxGeometry(0.45, 0.12, 0.45),
-        new THREE.MeshStandardMaterial({ color: 0x0f172a })
-      );
-      mosChip.position.set(4.3, 0.41, 1.5);
-      rootGroup.add(mosChip);
-
-      const greenTerm = new THREE.Mesh(
-        new THREE.BoxGeometry(0.32, 0.26, 0.95),
-        new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.5 })
-      );
-      greenTerm.position.set(4.86, 0.47, 1.5);
-      rootGroup.add(greenTerm);
-
-      const mosLedMat = new THREE.MeshBasicMaterial({ color: 0x22c55e });
-      const mosLed = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.08, 0.12), mosLedMat);
-      mosLed.position.set(3.80, 0.39, 1.08);
-      rootGroup.add(mosLed);
-      window.mosLedMat = mosLedMat;
-
-      registerComponentGroup('lbl_mos', {
-        shortName: 'MOSFET',
-        fullName: 'Module Công Suất MOSFET PWM XY-MOS (5–36V 15A)',
-        detail: 'TRIG ← GPIO 10 (A7) chỉnh sáng PWM • OUT+/OUT- → 2 dây LED Nóc'
-      }, [mosPcb, mosChip, greenTerm]);
-
-      PINS.MOS_TRIG = new THREE.Vector3(3.68, 0.36, 1.12);
-      PINS.MOS_SGND = new THREE.Vector3(3.68, 0.36, 1.42);
-      PINS.MOS_VINP = new THREE.Vector3(4.86, 0.54, 1.82);
-      PINS.MOS_VINM = new THREE.Vector3(4.86, 0.54, 1.60);
-      PINS.MOS_OUTP = new THREE.Vector3(4.86, 0.54, 1.34);
-      PINS.MOS_OUTM = new THREE.Vector3(4.86, 0.54, 1.12);
-
-      // 2. Bounded Hollow Support Column centered at (2.2, 2.45, -0.6), height 4.4 (y = 0.25 to 4.65), radius 0.48
-      const pillarCollarMat = new THREE.MeshStandardMaterial({
-        color: 0xd97706,
-        roughness: 0.45,
-        metalness: 0.15
       });
 
-      const hollowColumn = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.48, 0.48, 4.4, 36, 1, true),
-        new THREE.MeshStandardMaterial({
-          color: 0xf59e0b,
-          transparent: true,
-          opacity: 0.28,
-          depthWrite: false,
-          side: THREE.DoubleSide,
-          roughness: 0.2
-        })
-      );
-      hollowColumn.position.set(2.2, 2.45, -0.6);
-      hollowColumn.renderOrder = 3;
-      rootGroup.add(hollowColumn);
-
-      const botRing = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.038, 12, 36), pillarCollarMat);
-      botRing.rotation.x = Math.PI * 0.5;
-      botRing.position.set(2.2, 0.27, -0.6);
-      rootGroup.add(botRing);
-
-      const topRing = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.038, 12, 36), pillarCollarMat);
-      topRing.rotation.x = Math.PI * 0.5;
-      topRing.position.set(2.2, 4.63, -0.6);
-      rootGroup.add(topRing);
-
-      registerComponentGroup('lbl_pillar', {
-        shortName: 'Cột rỗng',
-        fullName: 'Cột Trụ Rỗng Giấu 5 Sợi Dây Lên Nóc Lăng',
-        detail: 'Đưa 3 dây cảm biến chạm TTP223 + 2 dây LED 5V từ đế lên mái nóc'
-      }, [hollowColumn, botRing, topRing]);
-
-      // 3. Stepped 3-Tier Wooden Mausoleum Roof (y = 4.65 to 5.55, centered at (2.2, 4.95, -0.6))
-      const roofX = 2.2;
-      const roofZ = -0.6;
-      const plankTex = createWoodPlankTexture();
-
-      const woodMat1 = new THREE.MeshStandardMaterial({
-        color: 0xd97706,
-        roughness: 0.55,
-        transparent: true,
-        opacity: 0.90
-      });
-      const woodMat2 = new THREE.MeshStandardMaterial({
-        color: 0xb45309,
-        roughness: 0.50,
-        transparent: true,
-        opacity: 0.94
-      });
-      const woodTopMat = new THREE.MeshStandardMaterial({
-        map: plankTex,
-        roughness: 0.45
-      });
-      const corniceMat = new THREE.MeshStandardMaterial({
-        color: 0x78350f,
-        roughness: 0.45
-      });
-
-      const tier1 = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.28, 3.3), woodMat1);
-      tier1.position.set(roofX, 4.79, roofZ);
-      tier1.castShadow = true;
-      rootGroup.add(tier1);
-
-      const tier2 = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.28, 2.65), woodMat2);
-      tier2.position.set(roofX, 5.07, roofZ);
-      rootGroup.add(tier2);
-
-      const tier3 = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.26, 2.0), woodTopMat);
-      tier3.position.set(roofX, 5.34, roofZ);
-      rootGroup.add(tier3);
-
-      // Architectural top cornice parapet frame on Tier 3 (visible when looking from "Trên Nóc Lăng")
-      const corniceFront = new THREE.Mesh(new THREE.BoxGeometry(2.88, 0.08, 0.10), corniceMat);
-      corniceFront.position.set(roofX, 5.51, roofZ + 0.98);
-      rootGroup.add(corniceFront);
-
-      const corniceBack = new THREE.Mesh(new THREE.BoxGeometry(2.88, 0.08, 0.10), corniceMat);
-      corniceBack.position.set(roofX, 5.51, roofZ - 0.98);
-      rootGroup.add(corniceBack);
-
-      const corniceLeft = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.08, 2.04), corniceMat);
-      corniceLeft.position.set(roofX - 1.42, 5.51, roofZ);
-      rootGroup.add(corniceLeft);
-
-      const corniceRight = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.08, 2.04), corniceMat);
-      corniceRight.position.set(roofX + 1.42, 5.51, roofZ);
-      rootGroup.add(corniceRight);
-
-      roofHitMeshes = [tier1, tier2, tier3, corniceFront, corniceBack, corniceLeft, corniceRight];
-      registerComponentGroup('lbl_roof', {
-        shortName: 'Nóc Lăng',
-        fullName: 'Mái Nóc Gỗ Que Kem 3 Tầng (Bấm trực tiếp để thử chạm xuyên gỗ)',
-        detail: 'Chạm xuyên gỗ bật/tắt đèn • Giữ 2 giây vào chế độ Ngủ Sâu (Deep Sleep)'
-      }, roofHitMeshes);
-
-      // 4. Under-Roof Mounted Components (y = 4.62)
-      const foilPatch = new THREE.Mesh(
-        new THREE.BoxGeometry(1.15, 0.02, 1.15),
-        new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.92, roughness: 0.16 })
-      );
-      foilPatch.position.set(1.10, 4.63, -0.40);
-      rootGroup.add(foilPatch);
-
-      registerComponentGroup('lbl_foil', {
-        shortName: 'Giấy bạc',
-        fullName: 'Miếng Giấy Bạc Tăng Nhạy (3×3cm) Dán Dưới Nóc',
-        detail: 'Mở rộng vùng cảm ứng điện dung để chạm đâu trên nóc cũng nhận'
-      }, [foilPatch]);
-
-      const ttpBoard = new THREE.Mesh(
-        new THREE.BoxGeometry(0.76, 0.08, 0.68),
-        new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.45 })
-      );
-      ttpBoard.position.set(2.20, 4.60, 0.18);
-      rootGroup.add(ttpBoard);
-
-      const foilLink = new THREE.Mesh(
-        new THREE.BoxGeometry(0.45, 0.02, 0.04),
-        new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.85, roughness: 0.2 })
-      );
-      foilLink.position.set(1.70, 4.615, 0.02);
-      foilLink.rotation.y = -0.35;
-      rootGroup.add(foilLink);
-
-      registerComponentGroup('lbl_ttp', {
-        shortName: 'TTP223',
-        fullName: 'Cảm Biến Chạm Điện Dung TTP223 (Hàn phẳng dưới nóc)',
-        detail: 'Bắt xuyên gỗ 2–4mm • VCC (+3.3V), I/O (GPIO 3 ở J6), GND'
-      }, [ttpBoard, foilLink]);
-
-      PINS.ROOF_TTP_VCC = new THREE.Vector3(2.48, 4.58, -0.02);
-      PINS.ROOF_TTP_IO  = new THREE.Vector3(2.48, 4.58,  0.18);
-      PINS.ROOF_TTP_GND = new THREE.Vector3(2.48, 4.58,  0.38);
-
-      const ledStripBase = new THREE.Mesh(
-        new THREE.BoxGeometry(2.35, 0.06, 0.42),
-        new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 })
-      );
-      ledStripBase.position.set(1.90, 4.61, -1.28);
-      rootGroup.add(ledStripBase);
-
-      roofLedBulbMeshes = [];
-      for (let i = 0; i < 6; i++) {
-        const bulb = new THREE.Mesh(
-          new THREE.BoxGeometry(0.18, 0.06, 0.18),
-          new THREE.MeshStandardMaterial({
-            color: 0xfef08a,
-            emissive: 0xf59e0b,
-            emissiveIntensity: 1.4
-          })
-        );
-        bulb.position.set(1.00 + i * 0.36, 4.56, -1.28);
-        rootGroup.add(bulb);
-        roofLedBulbMeshes.push(bulb);
-      }
-
-      registerComponentGroup('lbl_led', {
-        shortName: 'LED 5V',
-        fullName: 'Dây Đèn LED 5V Vàng Ấm (Dán úp mặt dưới nóc)',
-        detail: 'Hắt ánh sáng vàng dịu xuống hàng cột • Nối OUT+/OUT- của MOSFET'
-      }, [ledStripBase, ...roofLedBulbMeshes]);
-
-      PINS.ROOF_LED_PLUS = new THREE.Vector3(2.92, 4.58, -1.38);
-      PINS.ROOF_LED_NEG  = new THREE.Vector3(2.92, 4.58, -1.18);
-
-      const coneGeo = new THREE.CylinderGeometry(1.15, 2.35, 4.15, 32, 1, true);
-      const coneMat = new THREE.MeshBasicMaterial({
-        color: 0xfbbf24,
-        transparent: true,
-        opacity: 0.14,
-        depthWrite: false,
-        side: THREE.DoubleSide
-      });
-      lightConeMesh = new THREE.Mesh(coneGeo, coneMat);
-      lightConeMesh.position.set(1.90, 2.48, -1.28);
-      lightConeMesh.renderOrder = 2;
-      rootGroup.add(lightConeMesh);
-    }
-    buildRightAndRoofModules();
-
-    // =========================================================================
-    // 6. VERIFIED 31-WIRE DATA (ESP32-C3 COLS 2..9, ZERO STRAPPING PINS)
-    // =========================================================================
-    function columnRoutePoints(dx, dz) {
-      return [
-        new THREE.Vector3(2.2 + dx, 0.35, -0.6 + dz),
-        new THREE.Vector3(2.2 + dx, 2.45, -0.6 + dz),
-        new THREE.Vector3(2.2 + dx, 4.55, -0.6 + dz)
-      ];
+      document.getElementById("statDone").textContent = `${answeredIds.length}/${total}`;
+      document.getElementById("statCorrect").textContent = correctCount;
+      document.getElementById("statWrong").textContent = wrongCount;
+      document.getElementById("statStar").textContent = appState.starredIds.length;
     }
 
-    const WIRES_DATA = [
-      // B1: NGUỒN PIN 18650 & BO SẠC XẢ 5V 2A (5 DÂY)
-      {
-        id: 'w01', group: 'B1', isRoof: false, color: 0xef4444, hex: '#ef4444',
-        name: 'Đế Pin 18650 (+) → Bo Sạc Xả (B+)',
-        from: PINS.BAT_PLUS, to: PINS.CHG_B_PLUS, arc: 0.25, endA: 'sold', endB: 'sold',
-        fromDesc: '[Dây Đỏ Đế Pin] Cực Dương +3.7V',
-        toDesc: '[Đầu đồng trần hàn] Bo Sạc Xả 5V 2A (Lỗ B+)',
-        note: 'Hàn dây đỏ của khay pin 18650 trực tiếp vào lỗ B+ trên bo sạc xả.'
-      },
-      {
-        id: 'w02', group: 'B1', isRoof: false, color: 0x334155, hex: '#475569',
-        name: 'Đế Pin 18650 (−) → Bo Sạc Xả (B-)',
-        from: PINS.BAT_MINUS, to: PINS.CHG_B_MINUS, arc: 0.22, endA: 'sold', endB: 'sold',
-        fromDesc: '[Dây Đen Đế Pin] Cực Âm GND',
-        toDesc: '[Đầu đồng trần hàn] Bo Sạc Xả 5V 2A (Lỗ B-)',
-        note: 'Hàn dây đen của khay pin 18650 trực tiếp vào lỗ B- trên bo sạc xả.'
-      },
-      {
-        id: 'w03', group: 'B1', isRoof: false, color: 0xef4444, hex: '#ef4444',
-        name: 'Bo Sạc Xả (OUT+ 5V) → Thanh Đỏ Sau (+5V)',
-        from: PINS.CHG_OUT_PLUS, to: bbHole('TOP+', 1), arc: 0.35, endA: 'sold', endB: 'M',
-        fromDesc: '[Đầu đồng trần hàn] Bo Sạc Xả 5V 2A (Lỗ OUT+)',
-        toDesc: '[Đầu Đực] Breadboard Thanh Đỏ SAU (+5V, Cột 1)',
-        note: 'Cắt đôi 1 sợi Đực-Đực: hàn đầu đồng trần vào OUT+, cắm đầu Đực vào Thanh Đỏ SAU (+5V).'
-      },
-      {
-        id: 'w04', group: 'B1', isRoof: false, color: 0x2563eb, hex: '#3b82f6',
-        name: 'Bo Sạc Xả (OUT- GND) → Thanh Xanh Sau (GND)',
-        from: PINS.CHG_OUT_MINUS, to: bbHole('TOP-', 1), arc: 0.38, endA: 'sold', endB: 'M',
-        fromDesc: '[Đầu đồng trần hàn] Bo Sạc Xả 5V 2A (Lỗ OUT-)',
-        toDesc: '[Đầu Đực] Breadboard Thanh Xanh SAU (GND, Cột 1)',
-        note: 'Nửa sợi Đực-Đực còn lại: hàn đầu đồng trần vào OUT-, cắm đầu Đực vào Thanh Xanh SAU.'
-      },
-      {
-        id: 'w05', group: 'B1', isRoof: false, color: 0x2563eb, hex: '#3b82f6',
-        name: 'Nối thông GND Sau → GND Trước',
-        from: bbHole('TOP-', 2), to: bbHole('BOT-', 2), arc: 0.42, endA: 'M', endB: 'M',
-        fromDesc: '[Đầu Đực] Thanh Xanh SAU (GND, Cột 2)',
-        toDesc: '[Đầu Đực] Thanh Xanh TRƯỚC (GND, Cột 2)',
-        note: 'Dùng nguyên 1 sợi Đực-Đực nối thông Mass GND giữa 2 thanh nguồn Breadboard.'
-      },
+    function setTopicFilter(topic) {
+      appState.topicFilter = topic;
+      document.querySelectorAll("#topicFilters .chip-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-topic") === topic);
+      });
+      renderPracticeList();
+    }
 
-      // B2: CẤP NGUỒN ESP32-C3 SUPER MINI CỘT 2..9 (3 DÂY)
-      {
-        id: 'w06', group: 'B2', isRoof: false, color: 0xef4444, hex: '#ef4444',
-        name: 'Cấp nguồn +5V cho ESP32-C3 (J2)',
-        from: bbHole('TOP+', 2), to: bbHole('J', 2), arc: 0.48, endA: 'M', endB: 'M',
-        fromDesc: '[Đầu Đực] Thanh Đỏ SAU (+5V, Cột 2)',
-        toDesc: '[Đầu Đực] Lỗ J2 (Cùng cột chân 5V ESP32-C3 ở F2)',
-        note: 'Dùng dây Đực-Đực cấp +5V ổn định vào chân 5V (F2) của ESP32-C3.'
-      },
-      {
-        id: 'w07', group: 'B2', isRoof: false, color: 0x2563eb, hex: '#3b82f6',
-        name: 'Nối Mass GND cho ESP32-C3 (J3)',
-        from: bbHole('BOT-', 3), to: bbHole('J', 3), arc: 0.25, endA: 'M', endB: 'M',
-        fromDesc: '[Đầu Đực] Thanh Xanh TRƯỚC (GND, Cột 3)',
-        toDesc: '[Đầu Đực] Lỗ J3 (Cùng cột chân GND ESP32-C3 ở F3)',
-        note: 'Dùng dây Đực-Đực nối chân GND (F3) của ESP32-C3 xuống thanh Mass.'
-      },
-      {
-        id: 'w08', group: 'B2', isRoof: false, color: 0xf97316, hex: '#f97316',
-        name: 'Xuất nguồn +3.3V ra Thanh Đỏ Trước (J4)',
-        from: bbHole('J', 4), to: bbHole('BOT+', 4), arc: 0.25, endA: 'M', endB: 'M',
-        fromDesc: '[Đầu Đực] Lỗ J4 (Cùng cột chân 3V3 ESP32-C3 ở F4)',
-        toDesc: '[Đầu Đực] Thanh Đỏ TRƯỚC (+3.3V, Cột 4)',
-        note: 'Lấy điện áp 3.3V sạch từ chân 3V3 (F4) nuôi màn hình TFT, DHT11 và TTP223.'
-      },
+    function setStatusFilter(status) {
+      appState.statusFilter = status;
+      document.querySelectorAll("#statusFilters .chip-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-status") === status);
+      });
+      renderPracticeList();
+    }
 
-      // B3: MÀN HÌNH TFT 1.8" ST7735 CẮM THẲNG A14–A21 (8 DÂY)
-      {
-        id: 'w09', group: 'B3', isRoof: false, color: 0x2563eb, hex: '#3b82f6',
-        name: 'TFT Chân 1 (GND): B14 → Thanh Xanh Trước',
-        from: bbHole('B', 14), to: bbHole('BOT-', 14), arc: 0.52, endA: 'M', endB: 'M',
-        fromDesc: '[Đầu Đực] Lỗ B14 (Chân GND TFT cắm ở A14)',
-        toDesc: '[Đầu Đực] Thanh Xanh TRƯỚC (GND, Cột 14)',
-        note: 'TFT cắm thẳng hàng A14–A21, nối dây Đực-Đực từ B14 xuống thanh GND.'
-      },
-      {
-        id: 'w10', group: 'B3', isRoof: false, color: 0xf97316, hex: '#f97316',
-        name: 'TFT Chân 2 (VCC): B15 → Thanh Đỏ Trước (+3.3V)',
-        from: bbHole('B', 15), to: bbHole('BOT+', 15), arc: 0.48, endA: 'M', endB: 'M',
-        fromDesc: '[Đầu Đực] Lỗ B15 (Chân VCC TFT cắm ở A15)',
-        toDesc: '[Đầu Đực] Thanh Đỏ TRƯỚC (+3.3V, Cột 15)',
-        note: 'Cấp nguồn 3.3V từ thanh nguồn trước vào lỗ B15 cho màn hình TFT.'
-      },
-      {
-        id: 'w11', group: 'B3', isRoof: false, color: 0xf8fafc, hex: '#f8fafc',
-        name: 'TFT Chân 3 (SCK/SCL): B16 → GPIO 6 (A3)',
-        from: bbHole('B', 16), to: bbHole('A', 3), arc: 0.45, endA: 'M', endB: 'M',
-        fromDesc: '[Đầu Đực] Lỗ B16 (Chân SCK TFT cắm ở A16)',
-        toDesc: '[Đầu Đực] Lỗ A3 (Chân GPIO 6 ESP32-C3 ở E3)',
-        note: 'Truyền xung nhịp SPI SCK từ chân an toàn GPIO 6 sang màn hình TFT.'
-      },
-      {
-        id: 'w12', group: 'B3', isRoof: false, color: 0x38bdf8, hex: '#38bdf8',
-        name: 'TFT Chân 4 (SDA/MOSI): B17 → GPIO 7 (A4)',
-        from: bbHole('B', 17), to: bbHole('A', 4), arc: 0.50, endA: 'M', endB: 'M',
-        fromDesc: '[Đầu Đực] Lỗ B17 (Chân SDA TFT cắm ở A17)',
-        toDesc: '[Đầu Đực] Lỗ A4 (Chân GPIO 7 ESP32-C3 ở E4)',
-        note: 'Truyền dữ liệu hình ảnh SPI MOSI từ chân an toàn GPIO 7 sang TFT.'
-      },
-      {
-        id: 'w13', group: 'B3', isRoof: false, color: 0xa855f7, hex: '#a855f7',
-        name: 'TFT Chân 5 (RES/RST): B18 → GPIO 20 (A8)',
-        from: bbHole('B', 18), to: bbHole('A', 8), arc: 0.55, endA: 'M', endB: 'M',
-        fromDesc: '[Đầu Đực] Lỗ B18 (Chân RES TFT cắm ở A18)',
-        toDesc: '[Đầu Đực] Lỗ A8 (Chân GPIO 20 ESP32-C3 ở E8)',
-        note: 'Chân khởi động lại màn hình TFT nối về chân GPIO 20 (tránh chân strapping 8, 9).'
-      },
-      {
-        id: 'w14', group: 'B3', isRoof: false, color: 0xeab308, hex: '#eab308',
-        name: 'TFT Chân 6 (DC/A0): B19 → GPIO 21 (A9)',
-        from: bbHole('B', 19), to: bbHole('A', 9), arc: 0.60, endA: 'M', endB: 'M',
-        fromDesc: '[Đầu Đực] Lỗ B19 (Chân DC TFT cắm ở A19)',
-        toDesc: '[Đầu Đực] Lỗ A9 (Chân GPIO 21 ESP32-C3 ở E9)',
-        note: 'Chân chọn lệnh/dữ liệu DC nối sang chân GPIO 21.'
-      },
-      {
-        id: 'w15', group: 'B3', isRoof: false, color: 0x22c55e, hex: '#22c55e',
-        name: 'TFT Chân 7 (CS): B20 → GPIO 1 (J8)',
-        from: bbHole('B', 20), to: bbHole('J', 8), arc: 0.65, endA: 'M', endB: 'M',
-        fromDesc: '[Đầu Đực] Lỗ B20 (Chân CS TFT cắm ở A20)',
-        toDesc: '[Đầu Đực] Lỗ J8 (Chân GPIO 1 ESP32-C3 ở F8)',
-        note: 'Chân chọn chip SPI CS nối sang chân an toàn GPIO 1.'
-      },
-      {
-        id: 'w16', group: 'B3', isRoof: false, color: 0xf97316, hex: '#f97316',
-        name: 'TFT Chân 8 (BL Đèn nền): B21 → +3.3V',
-        from: bbHole('B', 21), to: bbHole('BOT+', 21), arc: 0.56, endA: 'M', endB: 'M',
-        fromDesc: '[Đầu Đực] Lỗ B21 (Chân BL TFT cắm ở A21)',
-        toDesc: '[Đầu Đực] Thanh Đỏ TRƯỚC (+3.3V, Cột 21)',
-        note: 'Cấp nguồn 3.3V cho đèn nền màn hình TFT sáng rõ.'
-      },
-
-      // B4: CẢM BIẾN DHT11 (A24–A26) & TTP223 DƯỚI NÓC (6 DÂY)
-      {
-        id: 'w17', group: 'B4', isRoof: false, color: 0xf97316, hex: '#f97316',
-        name: 'DHT11 (VCC): B24 → Thanh Đỏ Trước (+3.3V)',
-        from: bbHole('B', 24), to: bbHole('BOT+', 24), arc: 0.48, endA: 'M', endB: 'M',
-        fromDesc: '[Đầu Đực] Lỗ B24 (Chân VCC DHT11 ở A24)',
-        toDesc: '[Đầu Đực] Thanh Đỏ TRƯỚC (+3.3V, Cột 24)',
-        note: 'Cấp nguồn 3.3V cho cảm biến nhiệt độ độ ẩm DHT11.'
-      },
-      {
-        id: 'w18', group: 'B4', isRoof: false, color: 0x2dd4bf, hex: '#2dd4bf',
-        name: 'DHT11 (DATA): B25 → GPIO 4 (J5)',
-        from: bbHole('B', 25), to: bbHole('J', 5), arc: 0.58, endA: 'M', endB: 'M',
-        fromDesc: '[Đầu Đực] Lỗ B25 (Chân DATA DHT11 ở A25)',
-        toDesc: '[Đầu Đực] Lỗ J5 (Chân GPIO 4 ESP32-C3 ở F5)',
-        note: 'Đọc dữ liệu nhiệt độ & độ ẩm từ DHT11 về chân GPIO 4.'
-      },
-      {
-        id: 'w19', group: 'B4', isRoof: false, color: 0x2563eb, hex: '#3b82f6',
-        name: 'DHT11 (GND): B26 → Thanh Xanh Trước (GND)',
-        from: bbHole('B', 26), to: bbHole('BOT-', 26), arc: 0.52, endA: 'M', endB: 'M',
-        fromDesc: '[Đầu Đực] Lỗ B26 (Chân GND DHT11 ở A26)',
-        toDesc: '[Đầu Đực] Thanh Xanh TRƯỚC (GND, Cột 26)',
-        note: 'Nối Mass GND cho DHT11.'
-      },
-      {
-        id: 'w20', group: 'B4', isRoof: true, color: 0xf97316, hex: '#f97316',
-        name: '🏛️ [Nóc 1/5] TTP223 dưới Nóc (VCC) ← +3.3V',
-        from: bbHole('BOT+', 28), to: PINS.ROOF_TTP_VCC, endA: 'M', endB: 'sold',
-        waypoints: columnRoutePoints(-0.16, 0.14),
-        fromDesc: '[Đầu Đực] Thanh Đỏ TRƯỚC (+3.3V, Cột 28)',
-        toDesc: '[Đầu đồng trần hàn] TTP223 dưới Nóc (Lỗ VCC)',
-        note: 'Sợi 1/5 luồn cột rỗng: cấp nguồn 3.3V liên tục nuôi TTP223 để chạm xuyên gỗ bất cứ lúc nào.'
-      },
-      {
-        id: 'w21', group: 'B4', isRoof: true, color: 0xf472b6, hex: '#f472b6',
-        name: '🏛️ [Nóc 2/5] TTP223 dưới Nóc (I/O) → GPIO 3 (J6)',
-        from: bbHole('J', 6), to: PINS.ROOF_TTP_IO, endA: 'M', endB: 'sold',
-        waypoints: columnRoutePoints(0.0, 0.18),
-        fromDesc: '[Đầu Đực] Lỗ J6 (Chân GPIO 3 ESP32-C3 ở F6)',
-        toDesc: '[Đầu đồng trần hàn] TTP223 dưới Nóc (Lỗ I/O)',
-        note: 'Sợi 2/5 luồn cột rỗng: truyền tín hiệu chạm xuyên gỗ về chân đánh thức Deep Sleep GPIO 3.'
-      },
-      {
-        id: 'w22', group: 'B4', isRoof: true, color: 0x2563eb, hex: '#3b82f6',
-        name: '🏛️ [Nóc 3/5] TTP223 dưới Nóc (GND) ← GND',
-        from: bbHole('BOT-', 29), to: PINS.ROOF_TTP_GND, endA: 'M', endB: 'sold',
-        waypoints: columnRoutePoints(0.16, 0.14),
-        fromDesc: '[Đầu Đực] Thanh Xanh TRƯỚC (GND, Cột 29)',
-        toDesc: '[Đầu đồng trần hàn] TTP223 dưới Nóc (Lỗ GND)',
-        note: 'Sợi 3/5 luồn cột rỗng: nối Mass chung cho cảm biến chạm TTP223 dưới nóc.'
-      },
-
-      // B5: MOSFET PWM XY-MOS, 2 DÂY LED NÓC & LOA BLUETOOTH MH-M38 (9 DÂY)
-      {
-        id: 'w23', group: 'B5', isRoof: false, color: 0xeab308, hex: '#eab308',
-        name: 'MOSFET PWM (TRIG) ← GPIO 10 (A7)',
-        from: bbHole('A', 7), to: PINS.MOS_TRIG, arc: 0.68, endA: 'M', endB: 'sold',
-        fromDesc: '[Đầu Đực] Lỗ A7 (Chân GPIO 10 ESP32-C3 ở E7)',
-        toDesc: '[Đầu đồng trần hàn] XY-MOS MOSFET (Chân TRIG)',
-        note: 'Xuất xung PWM từ chân an toàn GPIO 10 điều khiển độ sáng mượt mà cho đèn LED trên nóc.'
-      },
-      {
-        id: 'w24', group: 'B5', isRoof: false, color: 0x2563eb, hex: '#3b82f6',
-        name: 'MOSFET PWM (GND tín hiệu) ← Thanh Xanh Sau',
-        from: bbHole('TOP-', 25), to: PINS.MOS_SGND, arc: 0.42, endA: 'M', endB: 'sold',
-        fromDesc: '[Đầu Đực] Thanh Xanh SAU (GND, Cột 25)',
-        toDesc: '[Đầu đồng trần hàn] XY-MOS MOSFET (Chân GND)',
-        note: 'Nối Mass tham chiếu tín hiệu PWM cho module MOSFET.'
-      },
-      {
-        id: 'w25', group: 'B5', isRoof: false, color: 0xef4444, hex: '#ef4444',
-        name: 'MOSFET PWM (VIN+) ← Thanh Đỏ Sau (+5V)',
-        from: bbHole('TOP+', 27), to: PINS.MOS_VINP, arc: 0.46, endA: 'M', endB: 'sold',
-        fromDesc: '[Đầu Đực] Thanh Đỏ SAU (+5V, Cột 27)',
-        toDesc: '[Đầu đồng trần vặn ốc] XY-MOS MOSFET (Cổng VIN+)',
-        note: 'Cấp nguồn công suất +5V vào cổng VIN+ của MOSFET.'
-      },
-      {
-        id: 'w26', group: 'B5', isRoof: false, color: 0x2563eb, hex: '#3b82f6',
-        name: 'MOSFET PWM (VIN-) ← Thanh Xanh Sau (GND)',
-        from: bbHole('TOP-', 27), to: PINS.MOS_VINM, arc: 0.50, endA: 'M', endB: 'sold',
-        fromDesc: '[Đầu Đực] Thanh Xanh SAU (GND, Cột 27)',
-        toDesc: '[Đầu đồng trần vặn ốc] XY-MOS MOSFET (Cổng VIN-)',
-        note: 'Cấp Mass nguồn vào cổng VIN- của MOSFET.'
-      },
-      {
-        id: 'w27', group: 'B5', isRoof: true, color: 0xef4444, hex: '#ef4444',
-        name: '🏛️ [Nóc 4/5] Dây LED 5V Vàng (+5V) ← MOSFET (OUT+)',
-        from: PINS.MOS_OUTP, to: PINS.ROOF_LED_PLUS, endA: 'sold', endB: 'sold',
-        waypoints: columnRoutePoints(-0.13, -0.16),
-        fromDesc: '[Đầu đồng trần vặn ốc] XY-MOS MOSFET (Cổng OUT+)',
-        toDesc: '[Đầu đồng trần hàn] Dây LED 5V Vàng dưới Nóc (+5V)',
-        note: 'Sợi 4/5 luồn cột rỗng: dẫn nguồn +5V từ OUT+ của MOSFET lên cực dương dải LED trên nóc.'
-      },
-      {
-        id: 'w28', group: 'B5', isRoof: true, color: 0xfacc15, hex: '#facc15',
-        name: '🏛️ [Nóc 5/5] Dây LED 5V Vàng (LED-) ← MOSFET (OUT-)',
-        from: PINS.MOS_OUTM, to: PINS.ROOF_LED_NEG, endA: 'sold', endB: 'sold',
-        waypoints: columnRoutePoints(0.13, -0.16),
-        fromDesc: '[Đầu đồng trần vặn ốc] XY-MOS MOSFET (Cổng OUT-)',
-        toDesc: '[Đầu đồng trần hàn] Dây LED 5V Vàng dưới Nóc (LED-)',
-        note: 'Sợi 5/5 luồn cột rỗng: dẫn cực âm đóng ngắt PWM từ OUT- của MOSFET lên dải LED vàng.'
-      },
-      {
-        id: 'w29', group: 'B5', isRoof: false, color: 0xef4444, hex: '#ef4444',
-        name: 'Bluetooth MH-M38 (5V) ← Thanh Đỏ Sau (+5V)',
-        from: bbHole('TOP+', 6), to: PINS.BT_5V, arc: 0.55, endA: 'M', endB: 'sold',
-        fromDesc: '[Đầu Đực] Thanh Đỏ SAU (+5V, Cột 6)',
-        toDesc: '[Đầu đồng trần hàn] Bluetooth MH-M38 (Lỗ 5V)',
-        note: 'Cấp nguồn 5V nuôi mạch thu âm thanh Bluetooth MH-M38.'
-      },
-      {
-        id: 'w30', group: 'B5', isRoof: false, color: 0x2563eb, hex: '#3b82f6',
-        name: 'Bluetooth MH-M38 (GND) ← Thanh Xanh Trước',
-        from: bbHole('BOT-', 6), to: PINS.BT_GND, arc: 0.34, endA: 'M', endB: 'sold',
-        fromDesc: '[Đầu Đực] Thanh Xanh TRƯỚC (GND, Cột 6)',
-        toDesc: '[Đầu đồng trần hàn] Bluetooth MH-M38 (Lỗ GND)',
-        note: 'Nối Mass GND cho mạch Bluetooth MH-M38.'
-      },
-      {
-        id: 'w31', group: 'B5', isRoof: false, color: 0x38bdf8, hex: '#38bdf8',
-        name: 'Cáp Loa 4R 3W (L+ / L-) ↔ Mạch MH-M38',
-        from: PINS.BT_LP, to: PINS.SPK_TERMINAL, arc: 0.28, endA: 'sold', endB: 'sold',
-        fromDesc: '[Giắc 2 dây đi kèm] Cổng L+ / L- trên MH-M38',
-        toDesc: '[Hàn trực tiếp] 2 cực của củ Loa tròn 4R 3W 40mm',
-        note: 'Dùng cặp dây giắc đi kèm gói MH-M38 hàn thẳng vào 2 cực loa (cách ly hoàn toàn với GND).'
+    function toggleShowKeyMode(checked) {
+      appState.showKeyMode = checked;
+      renderPracticeList();
+      if (checked) {
+        showToast("Đã bật chế độ hiện sẵn đáp án đúng!");
       }
-    ];
+    }
 
-    const wireObjects = [];
-    const wirePickMeshes = [];
-
-    const dupontBootMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 });
-    const solderBlobMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.85, roughness: 0.2 });
-
-    WIRES_DATA.forEach(w => {
-      const pts = [w.from.clone()];
-      if (w.waypoints && w.waypoints.length > 0) {
-        w.waypoints.forEach(wp => pts.push(wp.clone()));
+    function toggleStar(qId) {
+      const idx = appState.starredIds.indexOf(qId);
+      if (idx === -1) {
+        appState.starredIds.push(qId);
+        showToast(`Đã gắn sao Câu ${qId} để ôn lại`);
       } else {
-        const mid = w.from.clone().lerp(w.to, 0.5);
-        mid.y = Math.max(w.from.y, w.to.y) + (w.arc || 0.35);
-        pts.push(mid);
+        appState.starredIds.splice(idx, 1);
       }
-      pts.push(w.to.clone());
+      saveState();
+      updatePracticeStats();
+      renderPracticeList();
+    }
 
-      const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.35);
-      const tubularSegments = w.isRoof ? 64 : 28;
-      const tubeGeo = new THREE.TubeGeometry(curve, tubularSegments, 0.022, 8, false);
-      const tubeMat = new THREE.MeshStandardMaterial({
-        color: w.color,
-        roughness: 0.35,
-        metalness: 0.1,
-        emissive: 0x000000,
-        emissiveIntensity: 0,
-        transparent: true,
-        opacity: 1.0
+    function answerPracticeQuestion(qId, optIdx) {
+      // Cho phép chọn hoặc đổi lại đáp án khi ôn tập
+      appState.practiceAnswers[qId] = optIdx;
+      saveState();
+      updatePracticeStats();
+      renderPracticeList();
+    }
+
+    function openResetPracticeModal() {
+      openModal(
+        "Làm lại từ đầu?",
+        "Toàn bộ lịch sử chọn đáp án ở phần Ôn tập sẽ được xóa sạch để bạn luyện lại từ Câu 1.",
+        () => {
+          appState.practiceAnswers = {};
+          saveState();
+          updatePracticeStats();
+          renderPracticeList();
+          showToast("Đã đặt lại toàn bộ câu trả lời ôn tập!");
+        }
+      );
+    }
+
+    function renderPracticeList() {
+      updatePracticeStats();
+      const container = document.getElementById("practiceQuestionList");
+      const letters = ["A", "B", "C", "D"];
+
+      const filtered = QUESTIONS_DB.filter(item => {
+        if (appState.topicFilter !== "all" && item.topic !== appState.topicFilter) {
+          return false;
+        }
+        const userAns = appState.practiceAnswers[item.id];
+        const isAnswered = userAns !== undefined;
+        const isStarred = appState.starredIds.includes(item.id);
+
+        if (appState.statusFilter === "unanswered" && isAnswered) return false;
+        if (appState.statusFilter === "wrong" && (!isAnswered || userAns === item.ans)) return false;
+        if (appState.statusFilter === "starred" && !isStarred) return false;
+
+        return true;
       });
 
-      const mesh = new THREE.Mesh(tubeGeo, tubeMat);
-      mesh.userData = { wireId: w.id };
-      rootGroup.add(mesh);
-      wirePickMeshes.push(mesh);
-
-      const makeEndpointVisual = (pos, endType, isRoofTop) => {
-        if (endType === 'M') {
-          const boot = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.13, 0.065), dupontBootMat);
-          boot.position.set(pos.x, pos.y + 0.065, pos.z);
-          rootGroup.add(boot);
-        } else {
-          const blob = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 8), solderBlobMat);
-          blob.position.set(pos.x, pos.y + (isRoofTop ? -0.01 : 0.01), pos.z);
-          rootGroup.add(blob);
-        }
-
-        const ring = new THREE.Mesh(
-          new THREE.RingGeometry(0.08, 0.14, 24),
-          new THREE.MeshBasicMaterial({ color: 0xfbbf24, side: THREE.DoubleSide, transparent: true, opacity: 0.95 })
-        );
-        ring.rotation.x = -Math.PI * 0.5;
-        ring.position.set(pos.x, pos.y + (isRoofTop ? -0.02 : 0.03), pos.z);
-        ring.visible = false;
-        rootGroup.add(ring);
-        return ring;
-      };
-
-      const ringA = makeEndpointVisual(w.from, w.endA, false);
-      const ringB = makeEndpointVisual(w.to, w.endB, w.isRoof);
-
-      wireObjects.push({ data: w, mesh, mat: tubeMat, ringA, ringB });
-    });
-
-    // =========================================================================
-    // 7. TINY COMPACT 10px 3D LABELS + 2D BOUNDING-BOX COLLISION AVOIDANCE
-    // =========================================================================
-    const labelsOverlay = document.getElementById('labelsOverlay');
-    const leaderSvg = document.getElementById('leaderSvg');
-
-    const LABEL_ANCHORS = [
-      { id: 'lbl_roof',   text: 'Nóc Lăng',  pos: new THREE.Vector3(2.20, 5.55, -0.60), offsetX:   0, offsetY: -22, border: '#f59e0b', color: '#fde68a' },
-      { id: 'lbl_led',    text: 'LED 5V',    pos: new THREE.Vector3(1.90, 4.58, -1.28), offsetX: -52, offsetY: -24, border: '#facc15', color: '#fef08a' },
-      { id: 'lbl_foil',   text: 'Giấy bạc',  pos: new THREE.Vector3(1.10, 4.63, -0.40), offsetX: -56, offsetY:  -4, border: '#94a3b8', color: '#f1f5f9' },
-      { id: 'lbl_ttp',    text: 'TTP223',    pos: new THREE.Vector3(2.20, 4.58,  0.18), offsetX: -46, offsetY:  20, border: '#f87171', color: '#fecaca' },
-      { id: 'lbl_pillar', text: 'Cột rỗng',  pos: new THREE.Vector3(2.20, 2.55, -0.60), offsetX:  50, offsetY:   0, border: '#f59e0b', color: '#fde68a' },
-      { id: 'lbl_bat',    text: 'Pin 18650', pos: new THREE.Vector3(-4.80, 0.90, -1.20), offsetX: -10, offsetY: -18, border: '#10b981', color: '#a7f3d0' },
-      { id: 'lbl_chg',    text: 'Sạc Xả 5V', pos: new THREE.Vector3(-4.60, 0.54,  0.70), offsetX: -18, offsetY: -16, border: '#34d399', color: '#6ee7b7' },
-      { id: 'lbl_bt',     text: 'MH-M38',    pos: new THREE.Vector3(-4.60, 0.44,  2.30), offsetX: -18, offsetY:  18, border: '#38bdf8', color: '#bae6fd' },
-      { id: 'lbl_spk',    text: 'Loa 3W',    pos: new THREE.Vector3(-2.50, 0.72,  2.70), offsetX:   0, offsetY:  20, border: '#94a3b8', color: '#e2e8f0' },
-      { id: 'lbl_esp',    text: 'ESP32-C3',  pos: new THREE.Vector3(-1.25, 0.78,  0.60), offsetX: -10, offsetY: -24, border: '#a855f7', color: '#e9d5ff' },
-      { id: 'lbl_tft',    text: 'TFT 1.8"',  pos: new THREE.Vector3( 0.52, 2.06, -0.28), offsetX:   0, offsetY: -18, border: '#ef4444', color: '#fecaca' },
-      { id: 'lbl_dht',    text: 'DHT11',     pos: new THREE.Vector3( 1.65, 1.22, -0.28), offsetX:  26, offsetY: -18, border: '#38bdf8', color: '#bae6fd' },
-      { id: 'lbl_mos',    text: 'MOSFET',    pos: new THREE.Vector3( 4.30, 0.60,  1.50), offsetX:  22, offsetY:  20, border: '#3b82f6', color: '#bfdbfe' }
-    ];
-
-    LABEL_ANCHORS.forEach(item => {
-      const el = document.createElement('div');
-      el.className = 'label-3d';
-      el.textContent = item.text;
-      el.style.color = item.color;
-      el.style.borderColor = item.border;
-      labelsOverlay.appendChild(el);
-      item.el = el;
-    });
-
-    function updateLabelsOverlay(w, h) {
-      if (appState.labelMode === 'hidden') {
-        labelsOverlay.style.display = 'none';
-        leaderSvg.style.display = 'none';
-        return;
-      }
-      labelsOverlay.style.display = 'block';
-      leaderSvg.style.display = 'block';
-
-      const projected = [];
-      LABEL_ANCHORS.forEach(item => {
-        const showThis =
-          appState.labelMode === 'compact' ||
-          (appState.labelMode === 'hover' && appState.hoveredComponentId === item.id);
-
-        if (!showThis) {
-          item.el.style.display = 'none';
-          return;
-        }
-
-        const v = item.pos.clone().project(camera);
-        if (v.z > 1) {
-          item.el.style.display = 'none';
-          return;
-        }
-
-        const ax = (v.x * 0.5 + 0.5) * w;
-        const ay = (-v.y * 0.5 + 0.5) * h;
-        const lx = Math.max(46, Math.min(w - 46, ax + item.offsetX));
-        const ly = Math.max(40, Math.min(h - 18, ay + item.offsetY));
-        const estW = item.text.length * 5.4 + 12;
-        const estH = 18;
-
-        projected.push({ item, ax, ay, x: lx, y: ly, w: estW, h: estH });
-      });
-
-      for (let pass = 0; pass < 4; pass++) {
-        for (let i = 0; i < projected.length; i++) {
-          for (let j = i + 1; j < projected.length; j++) {
-            const a = projected[i];
-            const b = projected[j];
-            const overlapX = (a.w + b.w) * 0.5 + 3 - Math.abs(a.x - b.x);
-            const overlapY = (a.h + b.h) * 0.5 + 2 - Math.abs(a.y - b.y);
-            if (overlapX > 0 && overlapY > 0) {
-              const pushY = overlapY * 0.55;
-              if (a.y <= b.y) {
-                a.y = Math.max(38, a.y - pushY);
-                b.y = Math.min(h - 16, b.y + pushY);
-              } else {
-                a.y = Math.min(h - 16, a.y + pushY);
-                b.y = Math.max(38, b.y - pushY);
-              }
-            }
-          }
-        }
-      }
-
-      let svgMarkup = '';
-      projected.forEach(p => {
-        p.item.el.style.display = 'block';
-        p.item.el.style.left = `${p.x.toFixed(1)}px`;
-        p.item.el.style.top = `${p.y.toFixed(1)}px`;
-
-        svgMarkup += `
-          <line x1="${p.ax.toFixed(1)}" y1="${p.ay.toFixed(1)}"
-                x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}"
-                stroke="${p.item.border}" stroke-width="1" stroke-opacity="0.65" />
-          <circle cx="${p.ax.toFixed(1)}" cy="${p.ay.toFixed(1)}" r="1.6" fill="${p.item.border}" />
-        `;
-      });
-      leaderSvg.innerHTML = svgMarkup;
-    }
-
-    // =========================================================================
-    // 8. RAYCAST HOVER, CLEAN CLICK VS DRAG (<5px) & DOUBLE-CLICK FOCUS
-    // =========================================================================
-    const raycaster = new THREE.Raycaster();
-    const pointerNdc = new THREE.Vector2();
-
-    function updatePointerNdc(clientX, clientY) {
-      const rect = canvas.getBoundingClientRect();
-      pointerNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-      pointerNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
-    }
-
-    function raycastInteractive(clientX, clientY) {
-      updatePointerNdc(clientX, clientY);
-      raycaster.setFromCamera(pointerNdc, camera);
-
-      const visibleWireMeshes = wireObjects
-        .filter(wo => isWireVisibleInFilter(wo.data))
-        .map(wo => wo.mesh);
-      const wireHits = raycaster.intersectObjects(visibleWireMeshes, false);
-      if (wireHits.length > 0) {
-        return { kind: 'wire', wireId: wireHits[0].object.userData.wireId, point: wireHits[0].point };
-      }
-
-      const compHits = raycaster.intersectObjects(componentPickMeshes, false);
-      if (compHits.length > 0) {
-        const hitObj = compHits[0].object;
-        return {
-          kind: hitObj.userData.compId === 'lbl_roof' ? 'roof' : 'component',
-          compId: hitObj.userData.compId,
-          compInfo: hitObj.userData.compInfo,
-          point: compHits[0].point
-        };
-      }
-
-      const boardHits = raycaster.intersectObjects([breadboardBodyMesh, basePlatform], false);
-      if (boardHits.length > 0) {
-        return { kind: 'surface', point: boardHits[0].point };
-      }
-
-      return null;
-    }
-
-    let downX = 0;
-    let downY = 0;
-    let downButton = 0;
-
-    canvas.addEventListener('pointerdown', e => {
-      downX = e.clientX;
-      downY = e.clientY;
-      downButton = e.button;
-    });
-
-    canvas.addEventListener('pointermove', e => {
-      const hit = raycastInteractive(e.clientX, e.clientY);
-      if (hit && (hit.kind === 'wire' || hit.kind === 'roof' || hit.kind === 'component')) {
-        canvas.style.cursor = 'pointer';
-        if (hit.kind === 'wire') {
-          appState.hoveredWireId = hit.wireId;
-          appState.hoveredComponentId = null;
-        } else {
-          appState.hoveredWireId = null;
-          appState.hoveredComponentId = hit.compId;
-        }
-      } else {
-        canvas.style.cursor = 'grab';
-        appState.hoveredWireId = null;
-        appState.hoveredComponentId = null;
-      }
-      syncHudStatus();
-    });
-
-    canvas.addEventListener('pointerup', e => {
-      if (downButton !== 0) return;
-      const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
-      if (dist < 5) {
-        const hit = raycastInteractive(e.clientX, e.clientY);
-        if (hit) {
-          if (hit.kind === 'roof') {
-            toggleRoofTouch();
-          } else if (hit.kind === 'wire') {
-            selectWire(hit.wireId, false);
-          }
-        }
-      }
-    });
-
-    canvas.addEventListener('dblclick', e => {
-      const hit = raycastInteractive(e.clientX, e.clientY);
-      if (hit && hit.point) {
-        const currentDist = camera.position.distanceTo(controls.target);
-        const targetDist = Math.max(3.6, Math.min(currentDist * 0.65, 5.4));
-        const viewDir = new THREE.Vector3().subVectors(camera.position, controls.target).normalize();
-        const nextPos = hit.point.clone().addScaledVector(viewDir, targetDist);
-        flyCameraTo(hit.point, nextPos);
-      }
-    });
-
-    // =========================================================================
-    // 9. SIMULATION CONTROLS, HUD STATUS & NAVIGATION PAD
-    // =========================================================================
-    function syncHudStatus() {
-      const dot = document.getElementById('hudIndicator');
-      const hudText = document.getElementById('hudStatusText');
-
-      if (appState.hoveredWireId) {
-        const w = WIRES_DATA.find(item => item.id === appState.hoveredWireId);
-        if (w) {
-          dot.className = 'w-2.5 h-2.5 rounded-full flex-shrink-0 bg-amber-400 shadow-[0_0_8px_#fbbf24]';
-          hudText.textContent = `🔍 ${w.id.toUpperCase()}: ${w.name} (${w.fromDesc} → ${w.toDesc})`;
-          return;
-        }
-      }
-
-      if (appState.hoveredComponentId) {
-        const comp = componentMeshGroups.get(appState.hoveredComponentId);
-        if (comp) {
-          dot.className = 'w-2.5 h-2.5 rounded-full flex-shrink-0 bg-sky-400 shadow-[0_0_8px_#38bdf8]';
-          hudText.textContent = `🔍 ${comp.info.fullName} • ${comp.info.detail}`;
-          return;
-        }
-      }
-
-      const effectiveLedOn = !appState.deepSleep && appState.ledOn && appState.brightness > 0;
-      if (appState.deepSleep) {
-        dot.className = 'w-2.5 h-2.5 rounded-full flex-shrink-0 bg-purple-400 shadow-[0_0_8px_#c084fc]';
-        hudText.textContent = 'NGỦ SÂU (Deep Sleep 0.01mA) • Chạm Nóc để đánh thức';
-      } else {
-        dot.className = 'w-2.5 h-2.5 rounded-full flex-shrink-0 bg-emerald-400 shadow-[0_0_8px_#34d399]';
-        const ledTxt = effectiveLedOn ? `LED ${appState.brightness}%` : 'LED Tắt';
-        hudText.textContent = `THỨC: Bo sạc xuất 5.0V • ${ledTxt}`;
-      }
-    }
-
-    function syncHardwareVisuals() {
-      const effectiveLedOn = !appState.deepSleep && appState.ledOn && appState.brightness > 0;
-      const ratio = effectiveLedOn ? (appState.brightness / 100) : 0;
-
-      roofLedBulbMeshes.forEach(bulb => {
-        bulb.material.emissiveIntensity = ratio * 1.6;
-        bulb.material.color.setHex(effectiveLedOn ? 0xfef08a : 0x475569);
-      });
-      if (lightConeMesh) {
-        lightConeMesh.visible = effectiveLedOn;
-        lightConeMesh.material.opacity = 0.04 + ratio * 0.16;
-      }
-      roofWarmLight.intensity = ratio * 2.1;
-
-      if (window.mosLedMat) {
-        window.mosLedMat.color.setHex(effectiveLedOn ? 0x22c55e : 0x334155);
-      }
-
-      tftScreenCtrl.updateTexture();
-      syncHudStatus();
-    }
-
-    function toggleRoofTouch() {
-      if (appState.deepSleep) {
-        toggleDeepSleep();
-        return;
-      }
-      appState.ledOn = !appState.ledOn;
-      const btn = document.getElementById('btnTouch');
-      const lbl = document.getElementById('touchLabel');
-      if (appState.ledOn) {
-        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500/25 border border-amber-400 text-amber-200 hover:bg-amber-500/35 active:scale-95 transition flex items-center gap-1';
-        lbl.textContent = 'Chạm Nóc Lăng: Đèn Sáng';
-      } else {
-        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 active:scale-95 transition flex items-center gap-1';
-        lbl.textContent = 'Chạm Nóc Lăng: Đèn Tắt';
-      }
-      syncHardwareVisuals();
-    }
-
-    function toggleDeepSleep() {
-      appState.deepSleep = !appState.deepSleep;
-      const btn = document.getElementById('btnSleep');
-      const lbl = document.getElementById('sleepLabel');
-      if (appState.deepSleep) {
-        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-purple-700 border border-purple-400 text-purple-100 hover:bg-purple-600 active:scale-95 transition flex items-center gap-1';
-        lbl.textContent = 'Giữ Nóc 2s: NGỦ SÂU';
-      } else {
-        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 border border-emerald-400 text-white hover:bg-emerald-500 active:scale-95 transition flex items-center gap-1';
-        lbl.textContent = 'Giữ Nóc 2s: Đang THỨC';
-      }
-      syncHardwareVisuals();
-    }
-
-    document.getElementById('btnTouch').addEventListener('click', toggleRoofTouch);
-    document.getElementById('btnSleep').addEventListener('click', toggleDeepSleep);
-
-    document.getElementById('brightnessSlider').addEventListener('input', e => {
-      appState.brightness = parseInt(e.target.value, 10);
-      document.getElementById('brightnessText').textContent = `${appState.brightness}%`;
-      if (appState.brightness > 0 && !appState.ledOn && !appState.deepSleep) {
-        toggleRoofTouch();
-        return;
-      }
-      syncHardwareVisuals();
-    });
-
-    document.getElementById('btnCharge').addEventListener('click', () => {
-      appState.charging = !appState.charging;
-      const btn = document.getElementById('btnCharge');
-      const lbl = document.getElementById('chargeLabel');
-      btn.className = appState.charging
-        ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 border border-sky-400 text-white active:scale-95 transition flex items-center gap-1'
-        : 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700 active:scale-95 transition flex items-center gap-1';
-      lbl.textContent = appState.charging ? 'Đang sạc Type-C' : 'Sạc Type-C';
-    });
-
-    document.getElementById('btnAudio').addEventListener('click', () => {
-      appState.audioPlaying = !appState.audioPlaying;
-      const btn = document.getElementById('btnAudio');
-      const lbl = document.getElementById('audioLabel');
-      btn.className = appState.audioPlaying
-        ? 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 border border-sky-400/60 text-sky-200 hover:bg-sky-500/30 active:scale-95 transition flex items-center gap-1'
-        : 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 active:scale-95 transition flex items-center gap-1';
-      lbl.textContent = appState.audioPlaying ? 'Loa BT: Phát' : 'Loa BT: Tắt';
-    });
-
-    document.getElementById('btnLabels').addEventListener('click', () => {
-      const btn = document.getElementById('btnLabels');
-      const lbl = document.getElementById('labelsLabel');
-      if (appState.labelMode === 'compact') {
-        appState.labelMode = 'hover';
-        lbl.textContent = 'Nhãn: Di chuột';
-        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 border border-amber-400/60 text-amber-200 hover:bg-amber-500/30 active:scale-95 transition flex items-center gap-1';
-      } else if (appState.labelMode === 'hover') {
-        appState.labelMode = 'hidden';
-        lbl.textContent = 'Nhãn: Ẩn';
-        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 active:scale-95 transition flex items-center gap-1';
-      } else {
-        appState.labelMode = 'compact';
-        lbl.textContent = 'Nhãn: Nhỏ';
-        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-500/25 border border-indigo-400/60 text-indigo-200 hover:bg-indigo-500/35 active:scale-95 transition flex items-center gap-1';
-      }
-    });
-
-    document.querySelectorAll('.cam-btn').forEach(btn => {
-      btn.addEventListener('click', () => setCameraPreset(btn.dataset.cam));
-    });
-
-    let holdInterval = null;
-    function startHoldAction(fn) {
-      fn();
-      clearInterval(holdInterval);
-      holdInterval = setInterval(fn, 60);
-    }
-    function stopHoldAction() {
-      clearInterval(holdInterval);
-      holdInterval = null;
-    }
-
-    document.querySelectorAll('.nav-pan-btn').forEach(btn => {
-      const dir = btn.dataset.pan;
-      const stepFn = () => {
-        if (dir === 'up') panScreen(0, 1);
-        else if (dir === 'down') panScreen(0, -1);
-        else if (dir === 'left') panScreen(-1, 0);
-        else if (dir === 'right') panScreen(1, 0);
-      };
-      btn.addEventListener('pointerdown', e => { e.stopPropagation(); startHoldAction(stepFn); });
-      btn.addEventListener('pointerup', stopHoldAction);
-      btn.addEventListener('pointerleave', stopHoldAction);
-    });
-
-    document.getElementById('btnZoomIn').addEventListener('pointerdown', e => {
-      e.stopPropagation();
-      startHoldAction(() => zoomStep(0.9));
-    });
-    document.getElementById('btnZoomIn').addEventListener('pointerup', stopHoldAction);
-    document.getElementById('btnZoomIn').addEventListener('pointerleave', stopHoldAction);
-
-    document.getElementById('btnZoomOut').addEventListener('pointerdown', e => {
-      e.stopPropagation();
-      startHoldAction(() => zoomStep(1.12));
-    });
-    document.getElementById('btnZoomOut').addEventListener('pointerup', stopHoldAction);
-    document.getElementById('btnZoomOut').addEventListener('pointerleave', stopHoldAction);
-
-    document.getElementById('btnResetView').addEventListener('click', e => {
-      e.stopPropagation();
-      setCameraPreset('overview');
-    });
-
-    window.addEventListener('keydown', e => {
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-      const k = e.key.toLowerCase();
-      if (k === 'w' || e.key === 'ArrowUp') panScreen(0, 1.2);
-      else if (k === 's' || e.key === 'ArrowDown') panScreen(0, -1.2);
-      else if (k === 'a' || e.key === 'ArrowLeft') panScreen(-1.2, 0);
-      else if (k === 'd' || e.key === 'ArrowRight') panScreen(1.2, 0);
-      else if (k === 'r') setCameraPreset('overview');
-      else if (e.key === '+' || e.key === '=') zoomStep(0.88);
-      else if (e.key === '-' || e.key === '_') zoomStep(1.14);
-    });
-
-    // =========================================================================
-    // 10. CHECKLIST FILTERING, WIRE SELECTION & PROGRESS TRACKING
-    // =========================================================================
-    function isWireVisibleInFilter(w) {
-      if (appState.activeFilter === 'ALL') return true;
-      if (appState.activeFilter === 'ROOF') return w.isRoof;
-      return w.group === appState.activeFilter;
-    }
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const filterKey = btn.dataset.filter;
-        appState.activeFilter = filterKey;
-        document.querySelectorAll('.tab-btn').forEach(b => {
-          const isAct = b.dataset.filter === filterKey;
-          if (isAct) {
-            b.className = 'tab-btn px-2 py-1 rounded-md text-[11px] font-bold bg-amber-500 text-slate-950';
-          } else if (b.dataset.filter === 'ROOF') {
-            b.className = 'tab-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-slate-800 text-amber-300 border border-amber-500/40 hover:bg-slate-700';
-          } else {
-            b.className = 'tab-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700';
-          }
-        });
-
-        if (filterKey === 'ROOF') setCameraPreset('underRoof');
-        else if (filterKey === 'B1') setCameraPreset('power');
-        else if (filterKey === 'B2' || filterKey === 'B3') setCameraPreset('esp_tft');
-
-        renderChecklist();
-      });
-    });
-
-    function selectWire(wireId, focusCam = true) {
-      appState.selectedWireId = wireId;
-      const w = WIRES_DATA.find(item => item.id === wireId);
-      if (!w) return;
-
-      const insp = document.getElementById('wireInspector');
-      insp.classList.remove('hidden');
-      document.getElementById('inspGroupBadge').textContent = w.isRoof ? '5 DÂY NÓC' : w.group;
-      document.getElementById('inspTitle').textContent = `${w.id.toUpperCase()}: ${w.name}`;
-      document.getElementById('inspFrom').textContent = w.fromDesc;
-      document.getElementById('inspTo').textContent = w.toDesc;
-      document.getElementById('inspNote').textContent = w.note;
-
-      if (focusCam) {
-        if (w.isRoof) {
-          setCameraPreset('underRoof');
-        } else {
-          const mid = w.from.clone().lerp(w.to, 0.5);
-          mid.y = Math.max(0.5, mid.y);
-          const viewDir = new THREE.Vector3().subVectors(camera.position, controls.target).normalize();
-          const nextPos = mid.clone().addScaledVector(viewDir, 5.4);
-          nextPos.y = Math.max(1.8, nextPos.y);
-          flyCameraTo(mid, nextPos);
-        }
-      }
-      renderChecklist();
-    }
-
-    document.getElementById('btnCloseInspector').addEventListener('click', () => {
-      appState.selectedWireId = null;
-      document.getElementById('wireInspector').classList.add('hidden');
-      renderChecklist();
-    });
-
-    document.getElementById('btnResetProgress').addEventListener('click', () => {
-      checkedSet.clear();
-      saveProgress();
-      renderChecklist();
-    });
-
-    function renderChecklist() {
-      document.getElementById('progressBadge').textContent = `${checkedSet.size} / ${WIRES_DATA.length}`;
-      const listEl = document.getElementById('checklistContainer');
-      const filtered = WIRES_DATA.filter(isWireVisibleInFilter);
-
-      listEl.innerHTML = filtered.map(w => {
-        const isSelected = appState.selectedWireId === w.id;
-        const isChecked = checkedSet.has(w.id);
-        const rowClass = isSelected
-          ? 'bg-amber-500/20 border-amber-400'
-          : (isChecked ? 'bg-slate-900/40 border-slate-800/70 opacity-60' : 'bg-slate-900/90 border-slate-800 hover:bg-slate-800/90');
-
-        return `
-          <div data-wire-row="${w.id}"
-            class="flex items-start gap-2.5 p-2 rounded-xl border cursor-pointer transition ${rowClass}">
-            <input type="checkbox" data-wire-chk="${w.id}" ${isChecked ? 'checked' : ''}
-              class="mt-0.5 w-4 h-4 rounded accent-emerald-500 cursor-pointer flex-shrink-0" />
-            <span class="mt-1 w-2.5 h-2.5 rounded-full flex-shrink-0 border border-white/40"
-              style="background-color:${w.hex}"></span>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between gap-1.5">
-                <span class="text-xs font-bold text-slate-100 truncate">${w.id.toUpperCase()}: ${w.name}</span>
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 flex-shrink-0">
-                  ${w.isRoof ? 'NÓC' : w.group}
-                </span>
-              </div>
-              <div class="text-[11px] text-slate-400 truncate mt-0.5">${w.fromDesc} → ${w.toDesc}</div>
-            </div>
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="card" style="text-align:center; padding: 32px 16px; color: var(--text-muted);">
+            <div style="font-size: 2rem; margin-bottom: 6px;">🎉</div>
+            <div style="font-weight: 700; color: var(--text-dark);">Không có câu hỏi nào trong bộ lọc này!</div>
+            <div style="font-size: 0.84rem; margin-top: 4px;">Hãy chuyển sang "Mọi trạng thái" hoặc "Tất cả (50 câu)" để tiếp tục ôn tập.</div>
           </div>
         `;
-      }).join('');
-
-      listEl.querySelectorAll('[data-wire-row]').forEach(row => {
-        row.addEventListener('click', () => selectWire(row.dataset.wireRow, true));
-      });
-      listEl.querySelectorAll('[data-wire-chk]').forEach(chk => {
-        chk.addEventListener('click', e => {
-          e.stopPropagation();
-          const wid = chk.dataset.wireChk;
-          if (checkedSet.has(wid)) checkedSet.delete(wid);
-          else checkedSet.add(wid);
-          saveProgress();
-          renderChecklist();
-        });
-      });
-    }
-
-    // =========================================================================
-    // 11. RESIZE & MAIN RENDER LOOP
-    // =========================================================================
-    function handleResize() {
-      const w = container.clientWidth || window.innerWidth;
-      const h = container.clientHeight || 420;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h, false);
-    }
-    window.addEventListener('resize', handleResize);
-
-    function animate(nowMs) {
-      requestAnimationFrame(animate);
-      const t = nowMs * 0.001;
-
-      if (camAnim.active) {
-        controls.target.lerp(camAnim.goalTarget, 0.14);
-        camera.position.lerp(camAnim.goalPos, 0.14);
-        if (
-          controls.target.distanceTo(camAnim.goalTarget) < 0.015 &&
-          camera.position.distanceTo(camAnim.goalPos) < 0.015
-        ) {
-          controls.target.copy(camAnim.goalTarget);
-          camera.position.copy(camAnim.goalPos);
-          camAnim.active = false;
-        }
-      }
-      controls.update();
-
-      if (window.chgLedMat) {
-        if (appState.charging) {
-          window.chgLedMat.color.setHex(Math.sin(t * 7) > 0 ? 0xef4444 : 0x7f1d1d);
-        } else {
-          window.chgLedMat.color.setHex(appState.deepSleep ? 0x334155 : 0x38bdf8);
-        }
+        return;
       }
 
-      if (window.spkWaveRing) {
-        const activeAudio = !appState.deepSleep && appState.audioPlaying;
-        window.spkWaveRing.visible = activeAudio;
-        if (activeAudio) {
-          const pulse = (t * 1.4) % 1;
-          const sc = 1 + pulse * 0.65;
-          window.spkWaveRing.scale.set(sc, sc, 1);
-          window.spkWaveRing.material.opacity = (1 - pulse) * 0.75;
-        }
-      }
+      container.innerHTML = filtered.map(item => {
+        const userAns = appState.practiceAnswers[item.id];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === item.ans;
+        const isStarred = appState.starredIds.includes(item.id);
+        const revealCorrect = isAnswered || appState.showKeyMode;
 
-      componentMeshGroups.forEach((groupObj, compId) => {
-        const isHov = appState.hoveredComponentId === compId;
-        groupObj.meshes.forEach(m => {
-          if (m.material && m.material.emissive && compId !== 'lbl_led') {
-            m.material.emissive.setHex(isHov ? 0x38bdf8 : 0x000000);
-            m.material.emissiveIntensity = isHov ? 0.35 : 0.0;
+        let cardClass = "q-card";
+        if (isAnswered) {
+          cardClass += isCorrect ? " answered-correct" : " answered-wrong";
+        }
+
+        const optionsHtml = item.options.map((optText, idx) => {
+          let btnClass = "opt-btn";
+          if (revealCorrect && idx === item.ans) {
+            btnClass += " correct";
+          } else if (isAnswered && idx === userAns && userAns !== item.ans) {
+            btnClass += " wrong";
           }
-        });
-      });
 
-      const pulseScale = 1.0 + Math.sin(t * 8) * 0.28;
-      wireObjects.forEach(wo => {
-        const isVis = isWireVisibleInFilter(wo.data);
-        const isSel = appState.selectedWireId === wo.data.id;
-        const isHov = appState.hoveredWireId === wo.data.id;
+          return `
+            <button type="button" class="${btnClass}" onclick="answerPracticeQuestion(${item.id}, ${idx})">
+              <span class="opt-letter">${letters[idx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join("");
 
-        if (isSel || isHov) {
-          wo.mat.opacity = 1.0;
-          wo.mat.emissive.setHex(0xfbbf24);
-          wo.mat.emissiveIntensity = isSel ? 0.65 : 0.4;
-        } else {
-          wo.mat.opacity = isVis ? 0.96 : 0.14;
-          wo.mat.emissive.setHex(0x000000);
-          wo.mat.emissiveIntensity = 0;
+        let explainHtml = "";
+        if (revealCorrect) {
+          const prefix = isAnswered
+            ? (isCorrect ? "✅ <strong>Chính xác!</strong> " : `❌ <strong>Chưa đúng!</strong> Đáp án đúng là <strong>${letters[item.ans]}</strong>. `)
+            : `💡 <strong>Đáp án đúng: ${letters[item.ans]}.</strong> `;
+          explainHtml = `
+            <div class="explain-box ${isAnswered && !isCorrect ? "wrong-note" : ""}">
+              ${prefix}${item.explain}
+            </div>
+          `;
         }
 
-        wo.ringA.visible = isSel;
-        wo.ringB.visible = isSel;
-        if (isSel) {
-          wo.ringA.scale.set(pulseScale, pulseScale, 1);
-          wo.ringB.scale.set(pulseScale, pulseScale, 1);
-        }
-      });
-
-      const w = container.clientWidth || window.innerWidth;
-      const h = container.clientHeight || 420;
-      renderer.render(scene, camera);
-      updateLabelsOverlay(w, h);
+        return `
+          <article class="${cardClass}" id="prac_q_${item.id}">
+            <div class="q-header">
+              <div class="q-meta">
+                <span class="q-badge">Câu ${item.id}</span>
+                <span class="q-topic-tag">${item.topicName}</span>
+              </div>
+              <button type="button" class="star-btn ${isStarred ? "starred" : ""}" onclick="toggleStar(${item.id})">
+                <span>${isStarred ? "★" : "☆"}</span>
+                <span>${isStarred ? "Đã lưu" : "Gắn sao"}</span>
+              </button>
+            </div>
+            <div class="q-text">${item.q}</div>
+            <div class="options-grid">${optionsHtml}</div>
+            ${explainHtml}
+          </article>
+        `;
+      }).join("");
     }
 
-    handleResize();
-    syncHardwareVisuals();
-    renderChecklist();
-    requestAnimationFrame(animate);
+    /* =====================================================================
+       5. LOGIC CHẾ ĐỘ THI THỬ KIỂM TRA (MOCK EXAM)
+       ===================================================================== */
+    function selectExamPreset(cardEl) {
+      document.querySelectorAll(".preset-card").forEach(c => c.classList.remove("selected"));
+      cardEl.classList.add("selected");
+      examState.presetCount = parseInt(cardEl.getAttribute("data-count"), 10);
+      examState.presetMins = parseInt(cardEl.getAttribute("data-mins"), 10);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startMockExam() {
+      const shouldShuffle = document.getElementById("chkShuffleOptions").checked;
+      let pool = shouldShuffle ? shuffleArray(QUESTIONS_DB) : [...QUESTIONS_DB];
+      pool = pool.slice(0, examState.presetCount);
+
+      // Chuẩn bị từng câu hỏi trong đề thi (có thể đảo đáp án A, B, C, D)
+      examState.questions = pool.map((orig, index) => {
+        const mappedOpts = orig.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === orig.ans
+        }));
+        const finalOpts = shouldShuffle ? shuffleArray(mappedOpts) : mappedOpts;
+        const correctIdx = finalOpts.findIndex(o => o.isCorrect);
+
+        return {
+          examNumber: index + 1,
+          origId: orig.id,
+          topicName: orig.topicName,
+          q: orig.q,
+          options: finalOpts.map(o => o.text),
+          ans: correctIdx,
+          explain: orig.explain
+        };
+      });
+
+      examState.inProgress = true;
+      examState.submitted = false;
+      examState.answers = {};
+      examState.secondsLeft = examState.presetMins * 60;
+      examState.secondsElapsed = 0;
+      examState.showWrongOnly = false;
+
+      document.getElementById("examSetupCard").classList.add("hidden");
+      document.getElementById("examActiveArea").classList.remove("hidden");
+      document.getElementById("examRunningBar").classList.remove("hidden");
+      document.getElementById("examResultBanner").classList.add("hidden");
+      document.getElementById("navLegendText").textContent = "Xanh dương: Đã chọn";
+
+      updateExamProgress();
+      renderExamNavGrid();
+      renderExamQuestions();
+      startExamTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startExamTimer() {
+      clearInterval(examState.timerId);
+      updateTimerDisplay();
+
+      examState.timerId = setInterval(() => {
+        if (!examState.inProgress || examState.submitted) {
+          clearInterval(examState.timerId);
+          return;
+        }
+        examState.secondsLeft--;
+        examState.secondsElapsed++;
+        updateTimerDisplay();
+
+        if (examState.secondsLeft <= 0) {
+          clearInterval(examState.timerId);
+          finishAndGradeExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const s = Math.max(0, examState.secondsLeft);
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      const text = `${mins < 10 ? "0" + mins : mins}:${secs < 10 ? "0" + secs : secs}`;
+      document.getElementById("timerClock").textContent = text;
+
+      const timerBox = document.getElementById("examTimerDisplay");
+      if (s <= 60) timerBox.classList.add("urgent");
+      else timerBox.classList.remove("urgent");
+    }
+
+    function selectExamOption(examIdx, optIdx) {
+      if (examState.submitted) return;
+      examState.answers[examIdx] = optIdx;
+      updateExamProgress();
+      renderExamNavGrid();
+      renderExamQuestions();
+    }
+
+    function updateExamProgress() {
+      const doneCount = Object.keys(examState.answers).length;
+      const total = examState.questions.length;
+      document.getElementById("examProgressText").textContent = `Đã chọn: ${doneCount} / ${total} câu`;
+    }
+
+    function renderExamNavGrid() {
+      const grid = document.getElementById("examNavGrid");
+      grid.innerHTML = examState.questions.map((item, idx) => {
+        let cls = "q-nav-item";
+        const uAns = examState.answers[idx];
+
+        if (!examState.submitted) {
+          if (uAns !== undefined) cls += " done";
+        } else {
+          if (uAns === item.ans) cls += " res-ok";
+          else cls += " res-err";
+        }
+
+        return `
+          <button type="button" class="${cls}" onclick="scrollToExamQuestion(${idx})">
+            ${item.examNumber}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function scrollToExamQuestion(idx) {
+      const el = document.getElementById(`exam_q_${idx}`);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 125;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+    }
+
+    function confirmSubmitExam() {
+      const doneCount = Object.keys(examState.answers).length;
+      const total = examState.questions.length;
+      const unanswered = total - doneCount;
+
+      const msg = unanswered > 0
+        ? `Bạn mới làm ${doneCount}/${total} câu (còn ${unanswered} câu chưa chọn). Bạn có chắc chắn muốn nộp bài ngay không?`
+        : `Bạn đã hoàn thành tất cả ${total}/${total} câu. Nộp bài để xem điểm ngay?`;
+
+      openModal("Nộp bài kiểm tra", msg, () => {
+        finishAndGradeExam(false);
+      });
+    }
+
+    function finishAndGradeExam(isAutoTimeout) {
+      clearInterval(examState.timerId);
+      examState.inProgress = false;
+      examState.submitted = true;
+
+      let correctCount = 0;
+      examState.questions.forEach((item, idx) => {
+        const uAns = examState.answers[idx];
+        if (uAns === item.ans) {
+          correctCount++;
+        } else if (uAns !== undefined) {
+          // Ghi nhận câu sai vào phần ôn tập để học sinh tiện ôn lại
+          appState.practiceAnswers[item.origId] = 99; // Đánh dấu cần ôn
+        }
+      });
+
+      const total = examState.questions.length;
+      const rawScore = (correctCount / total) * 10;
+      const scoreFormatted = (Math.round(rawScore * 100) / 100).toString().replace(".", ",");
+
+      const minsTaken = Math.floor(examState.secondsElapsed / 60);
+      const secsTaken = examState.secondsElapsed % 60;
+
+      document.getElementById("examRunningBar").classList.add("hidden");
+      document.getElementById("examResultBanner").classList.remove("hidden");
+      document.getElementById("resScore").textContent = scoreFormatted;
+      document.getElementById("resTitle").textContent = isAutoTimeout
+        ? "Hết giờ làm bài! Hệ thống đã tự động chấm điểm."
+        : (rawScore >= 8 ? "Xuất sắc! Bạn nắm rất vững kiến thức!" : rawScore >= 5 ? "Đạt yêu cầu! Hãy xem lại các câu sai nhé." : "Cần ôn tập kỹ hơn bộ 50 câu nhé!");
+      document.getElementById("resSummary").textContent =
+        `Đúng ${correctCount}/${total} câu • Thời gian: ${minsTaken} phút ${secsTaken} giây`;
+      document.getElementById("navLegendText").textContent = "Xanh lá: Đúng • Đỏ: Sai / Bỏ trống";
+
+      renderExamNavGrid();
+      renderExamQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleExamWrongOnly() {
+      examState.showWrongOnly = !examState.showWrongOnly;
+      const btn = document.getElementById("btnFilterExamWrong");
+      btn.textContent = examState.showWrongOnly ? "📋 Xem toàn bộ đề thi" : "🔍 Chỉ xem các câu làm sai";
+      renderExamQuestions();
+    }
+
+    function resetToExamSetup() {
+      clearInterval(examState.timerId);
+      examState.inProgress = false;
+      examState.submitted = false;
+      document.getElementById("examActiveArea").classList.add("hidden");
+      document.getElementById("examSetupCard").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderExamQuestions() {
+      const container = document.getElementById("examQuestionList");
+      const letters = ["A", "B", "C", "D"];
+
+      const html = examState.questions.map((item, idx) => {
+        const uAns = examState.answers[idx];
+        const isCorrect = uAns === item.ans;
+
+        if (examState.submitted && examState.showWrongOnly && isCorrect) {
+          return "";
+        }
+
+        let cardClass = "q-card";
+        if (examState.submitted) {
+          cardClass += isCorrect ? " answered-correct" : " answered-wrong";
+        }
+
+        const optionsHtml = item.options.map((optText, oIdx) => {
+          let btnClass = "opt-btn";
+          if (!examState.submitted) {
+            if (uAns === oIdx) btnClass += " exam-selected";
+          } else {
+            if (oIdx === item.ans) btnClass += " correct";
+            else if (uAns === oIdx && uAns !== item.ans) btnClass += " wrong";
+          }
+
+          return `
+            <button type="button" class="${btnClass}" ${examState.submitted ? "disabled" : ""} onclick="selectExamOption(${idx}, ${oIdx})">
+              <span class="opt-letter">${letters[oIdx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join("");
+
+        let explainHtml = "";
+        if (examState.submitted) {
+          const statusStr = uAns === undefined
+            ? `⚠️ <strong>Chưa chọn đáp án!</strong> Đáp án đúng là <strong>${letters[item.ans]}</strong>. `
+            : isCorrect
+              ? "✅ <strong>Đúng!</strong> "
+              : `❌ <strong>Sai!</strong> Đáp án đúng là <strong>${letters[item.ans]}</strong>. `;
+
+          explainHtml = `
+            <div class="explain-box ${!isCorrect ? "wrong-note" : ""}">
+              ${statusStr}${item.explain}
+            </div>
+          `;
+        }
+
+        return `
+          <article class="${cardClass}" id="exam_q_${idx}">
+            <div class="q-header">
+              <div class="q-meta">
+                <span class="q-badge">Câu ${item.examNumber}</span>
+                <span class="q-topic-tag">Gốc: Câu ${item.origId} • ${item.topicName}</span>
+              </div>
+            </div>
+            <div class="q-text">${item.q}</div>
+            <div class="options-grid">${optionsHtml}</div>
+            ${explainHtml}
+          </article>
+        `;
+      }).join("");
+
+      container.innerHTML = html || `
+        <div class="card" style="text-align:center; padding: 28px 16px;">
+          <div style="font-size: 2rem;">🏆</div>
+          <div style="font-weight: 800; color: var(--success); margin-top: 6px;">Tuyệt vời! Bạn không làm sai câu nào trong đề thi này!</div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       6. KHỞI CHẠY ỨNG DỤNG
+       ===================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      loadSavedState();
+      renderPracticeList();
+    });
   </script>
 </body>
 </html>
+```
